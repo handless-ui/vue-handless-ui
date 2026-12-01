@@ -1,15 +1,20 @@
-import type { App } from "vue";
+import type { DefineComponent, App } from "vue";
 
-declare module 'vue-handless-ui' {
-    let UiRadioGroup: any
-    let UiRadio: any
-    let UiCheckGroup: any
-    let UiCheck: any
-    let UiSwitch: any
-    let UiPopup: any
-    let UiInput: any
-}
+import type { RadioGroupProps, RadioProps } from "./Radio";
+import type { CheckGroupProps, CheckProps } from "./Check";
+import type { SwitchProps } from "./Switch";
+import type { PopupProps } from "./Popup";
+import type { InputProps } from "./Input";
 
-export default class {
-    install(app: App): void
-}
+export const UiRadioGroup: DefineComponent<RadioGroupProps>;
+export const UiRadio: DefineComponent<RadioProps>;
+export const UiCheckGroup: DefineComponent<CheckGroupProps>;
+export const UiCheck: DefineComponent<CheckProps>;
+export const UiSwitch: DefineComponent<SwitchProps>;
+export const UiPopup: DefineComponent<PopupProps>;
+export const UiInput: DefineComponent<InputProps>;
+
+
+// 脚本标签 / UMD 全局：window.VueHandlessUI
+
+export as namespace VueHandlessUI;

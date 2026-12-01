@@ -1,0 +1,9 @@
+{
+  "name": "vue-handless-ui",
+  "activeClass": "active",
+  "toc": false,
+  "version": "0.2.0",
+  "license": "MIT",
+  "repo": "https://github.com/handless-ui/vue-handless-ui",
+  "npm": "https://www.npmjs.com/package/vue-handless-ui"
+}

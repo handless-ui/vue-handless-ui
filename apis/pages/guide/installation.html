@@ -1,0 +1,125 @@
+<!--meta {"title": "安装与引入 · vue-handless-ui 文档", "desc": "vue-handless-ui 的安装与引入方式，包含全局注册、按需导入、CDN 与 TypeScript 配置。", "section": "guide", "demos": false, "toc": "rail"}-->
+<!--#pre-->
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>安装与引入</span></div>
+    <h1 class="banner-title">安装与引入</h1>
+    <p class="banner-desc">全局注册、按需引入、CDN 直引与 TypeScript 支持。选一种最适合你项目的方式。</p>
+  </div>
+</div>
+<!--#main-->
+<section class="section-block" id="requirements">
+  <h2><span class="idx">01</span>环境要求</h2>
+  <ul>
+    <li>Vue 3.3 及以上（使用 <code>defineComponent</code> 与 <code>provide / inject</code>）。</li>
+    <li>构建工具推荐 Vite，也兼容 Webpack、Rspack 与 Nuxt 3。</li>
+    <li>包内无任何 CSS 文件，无需引入样式。</li>
+  </ul>
+</section>
+
+<section class="section-block" id="install">
+  <h2><span class="idx">02</span>安装</h2>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">terminal</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span># npm
+<span class="ln">2</span>npm install --save vue-handless-ui
+<span class="ln">3</span>
+<span class="ln">4</span># pnpm
+<span class="ln">5</span>pnpm add vue-handless-ui
+<span class="ln">6</span>
+<span class="ln">7</span># yarn
+<span class="ln">8</span>yarn add vue-handless-ui</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="global">
+  <h2><span class="idx">03</span>全局注册</h2>
+  <p>在入口文件里 <code>app.use()</code>，之后所有页面都可以直接用 <code>&lt;ui-switch&gt;</code> 这样的标签。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">main.ts</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import { createApp } from "vue";
+<span class="ln">2</span>import App from "./App.vue";
+<span class="ln">3</span>import VueHandlessUI from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>createApp(App).use(VueHandlessUI).mount("#app");</code></pre>
+</div>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">App.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-switch v-model="on"&gt;&lt;/ui-switch&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="partial">
+  <h2><span class="idx">04</span>按需引入</h2>
+  <p>只需要一两个组件时，从包入口具名导入，或直接引用单组件路径。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">Plan.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { UiRadioGroup, UiRadio } from "vue-handless-ui";
+<span class="ln">3</span>&lt;/script&gt;
+<span class="ln">4</span>
+<span class="ln">5</span>&lt;template&gt;
+<span class="ln">6</span>    &lt;ui-radio-group v-model="plan"&gt;
+<span class="ln">7</span>        &lt;ui-radio value="pro"&gt;专业版&lt;/ui-radio&gt;
+<span class="ln">8</span>    &lt;/ui-radio-group&gt;
+<span class="ln">9</span>&lt;/template&gt;</code></pre>
+</div>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">按单文件引入</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>import UiSwitch from "vue-handless-ui/src/Switch";</code></pre>
+</div>
+  <div class="tip">
+    <span class="ic">i</span>
+    <div><h4>标签大小写都可以</h4><p>Vue 3 模板同时支持 <code>&lt;UiSwitch&gt;</code> 与 <code>&lt;ui-switch&gt;</code>。文档统一使用 kebab-case，便于和自定义元素混用。</p></div>
+  </div>
+</section>
+
+<section class="section-block" id="cdn" data-toc-label="CDN 试用">
+  <h2><span class="idx">05</span>CDN 快速试用</h2>
+  <p>不接入构建工具时，用 UMD 产物加全局变量即可运行。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">index.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"&gt;&lt;/script&gt;
+<span class="ln">2</span>&lt;script src="https://unpkg.com/vue-handless-ui/dist/vue-handless-ui.iife.js"&gt;&lt;/script&gt;
+<span class="ln">3</span>
+<span class="ln">4</span>&lt;script&gt;
+<span class="ln">5</span>  const app = Vue.createApp({
+<span class="ln">6</span>    template: `
+<span class="ln">7</span>      &lt;ui-switch v-model="on"&gt;&lt;/ui-switch&gt;
+<span class="ln">8</span>    `,
+<span class="ln">9</span>    data: () =&gt; ({ on: false })
+<span class="ln">10</span>  });
+<span class="ln">11</span>
+<span class="ln">12</span>  app.use(VueHandlessUI.default);
+<span class="ln">13</span>  app.mount("#app");
+<span class="ln">14</span>&lt;/script&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="types">
+  <h2><span class="idx">06</span>TypeScript</h2>
+  <p>包内提供 <code>types/index.d.ts</code>。若使用 Volar / vue-tsc，模板中的属性和事件会自动提示。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">tsconfig.json</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>{
+<span class="ln">2</span>  "compilerOptions": {
+<span class="ln">3</span>    "moduleResolution": "bundler",
+<span class="ln">4</span>    "strict": true
+<span class="ln">5</span>  }
+<span class="ln">6</span>}</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="faq">
+  <h2><span class="idx">07</span>常见问题</h2>
+  <ul>
+    <li><b>为什么组件没有样式？</b> 无头设计的核心：库不提供皮肤，避免与你的设计系统冲突。</li>
+    <li><b>v-model 不生效？</b> 确认组件注册正确，并且绑定的是 <code>modelValue</code> 约定；本库所有组件都遵循 Vue 3 的双向绑定。</li>
+    <li><b>能在 Nuxt 3 中使用吗？</b> 可以。组件依赖客户端状态，在 <code>plugins/</code> 中以客户端插件方式注册，或直接按需导入。</li>
+    <li><b>和 Element Plus 冲突吗？</b> 不冲突，但注意本库的 <code>ui-*</code> 自定义标签不要与其它库同名。</li>
+  </ul>
+  <div class="pager">
+    <a href="{{base}}index.html"><span class="dir">← 上一篇</span><span class="name">概览</span></a>
+    <a class="next" href="styling.html"><span class="dir">下一篇 →</span><span class="name">自定义样式</span></a>
+  </div>
+</section>

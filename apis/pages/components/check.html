@@ -1,0 +1,127 @@
+<!--meta {"title": "Check 多选 · vue-handless-ui 文档", "desc": "Check 多选：在若干选项中自由选择多个。Group 维护字符串数组，Check 声明自己的值，选中态同样以 class 输出。", "section": "components", "demos": true, "toc": "rail"}-->
+<!--#pre-->
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Check 多选</span></div>
+    <h1 class="banner-title">Check<span>多选</span></h1>
+    <p class="banner-desc">在若干选项中自由选择多个。Group 维护字符串数组，Check 声明自己的值，选中态同样以 class 输出。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill cat">基础控件</span><span class="pill green">v0.1.0</span><span class="pill ">数组 v-model</span><span class="pill ">组合式</span><span class="pill ">键盘 + ARIA</span></div>
+  </div>
+</div>
+<!--#main-->
+<section class="section-block" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="demo-frame">
+    <div class="demo-frame-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span>真实组件 · 可交互</span></div>
+    <div class="demo-stage"><div class="skin"><div data-demo="check"></div></div></div>
+  </div>
+</section>
+
+<section class="section-block" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>用 <code>v-model</code> 绑定状态；下面是当前预览对应的完整单文件组件。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">check.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { UiCheckGroup, UiCheck } from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>const values = ref(["design"]);
+<span class="ln">6</span>&lt;/script&gt;
+<span class="ln">7</span>
+<span class="ln">8</span>&lt;template&gt;
+<span class="ln">9</span>    &lt;ui-check-group v-model="values"&gt;
+<span class="ln">10</span>        &lt;ui-check value="design"&gt;设计&lt;/ui-check&gt;
+<span class="ln">11</span>        &lt;ui-check value="code"&gt;工程&lt;/ui-check&gt;
+<span class="ln">12</span>        &lt;ui-check value="writing"&gt;写作&lt;/ui-check&gt;
+<span class="ln">13</span>    &lt;/ui-check-group&gt;
+<span class="ln">14</span>&lt;/template&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="props">
+  <h2><span class="idx">03</span>Group 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">v-model / modelValue</td><td class="type">string[]</td><td>[]</td><td>当前选中的值集合。</td></tr>
+<tr><td class="name">update:modelValue</td><td class="type">(value: string[]) =&gt; void</td><td>—</td><td>任一选项变化时触发，参数是一个新数组（不是原数组引用）。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td>false</td><td>整组禁用，子项继承；根元素追加 <code>disabled</code> class。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td>—</td><td>渲染为 role="group" 的 aria-label。</td></tr>
+<tr><td class="name">name</td><td class="type">string</td><td>—</td><td>透过 provide/inject 下发到每个子项的 name 属性。</td></tr>
+<tr><td class="name">默认插槽</td><td class="type">slot</td><td>—</td><td>通常放置若干 UiCheck。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="section-block" id="props-item">
+  <h2><span class="idx">04</span>Item 属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">value</td><td class="type">string</td><td>—</td><td>本选项的值，点击时加入或移出数组。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td>false</td><td>单独禁用本项，会与 Group 的 disabled 取并集。</td></tr>
+<tr><td class="name">默认插槽</td><td class="type">slot</td><td>—</td><td>选项文案或自定义内容。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="section-block" id="dom">
+  <h2><span class="idx">05</span>渲染结构</h2>
+  <p>组件不额外包裹 div，直接输出自定义标签与状态 class。你的选择器面对的就是这层结构。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-check-group class="ui-check-group" role="group" aria-label="兴趣"&gt;
+<span class="ln">2</span>  &lt;ui-check class="ui-check checked" role="checkbox" aria-checked="true" tabindex="0"&gt;设计&lt;/ui-check&gt;
+<span class="ln">3</span>  &lt;ui-check class="ui-check unchecked" role="checkbox" aria-checked="false" tabindex="0"&gt;工程&lt;/ui-check&gt;
+<span class="ln">4</span>&lt;/ui-check-group&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="style" data-toc-label="自定义样式">
+  <h2><span class="idx">06</span>让它看起来像你的产品</h2>
+  <p>以下是文档预览所用样式，可以直接作为起点。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">check.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-check {
+<span class="ln">2</span>  display: flex;
+<span class="ln">3</span>  align-items: center;
+<span class="ln">4</span>  gap: 10px;
+<span class="ln">5</span>  padding: 10px 0;
+<span class="ln">6</span>  cursor: pointer;
+<span class="ln">7</span>}
+<span class="ln">8</span>
+<span class="ln">9</span>.ui-check::before {
+<span class="ln">10</span>  content: "";
+<span class="ln">11</span>  width: 18px;
+<span class="ln">12</span>  height: 18px;
+<span class="ln">13</span>  flex: none;
+<span class="ln">14</span>  border: 1.5px solid #cfe0d8;
+<span class="ln">15</span>  border-radius: 7px;
+<span class="ln">16</span>  background: #fff;
+<span class="ln">17</span>}
+<span class="ln">18</span>
+<span class="ln">19</span>.ui-check.checked::before {
+<span class="ln">20</span>  border-color: #42b883;
+<span class="ln">21</span>  background: #42b883 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3.4' stroke='white' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") center / 11px no-repeat;
+<span class="ln">22</span>}</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="notes">
+  <h2><span class="idx">07</span>注意事项</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>不会修改你的数组</h4><p>Group 在切换时会生成新数组再通过 update:modelValue 回传，传入的数组不会被 splice / push 就地改写，可以安全地与其它组件共享同一份数据。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>值必须唯一</h4><p>同一 Group 内不要出现重复 value，否则选中态会互相干扰。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>空数组也是合法值</h4><p>初始时不选择任何项，传 [] 即可。</p></div></div>
+</section>
+
+<section class="section-block" id="a11y" data-toc-label="无障碍">
+  <h2><span class="idx">08</span>无障碍说明</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>已内置</h4><p>Group 输出 role="group"，子项输出 role="checkbox" 与 aria-checked；每个子项都可 Tab 到达，Space / Enter 切换。</p></div></div>
+  <div class="tip warn"><span class="ic">!</span><div><h4>还需要你补</h4><p>整组的可访问名称：传 aria-label（对应 ariaLabel 属性），或在外层用 fieldset + legend 组织。</p></div></div>
+</section>
+
+<div class="pager">
+  <a href="radio.html"><span class="dir">← 上一篇</span><span class="name">Radio 单选</span></a>
+  <a class="next" href="input.html"><span class="dir">下一篇 →</span><span class="name">Input 输入框</span></a>
+</div>

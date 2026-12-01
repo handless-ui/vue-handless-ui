@@ -1,0 +1,111 @@
+<!--meta {"title": "Popup 弹出层 · vue-handless-ui 文档", "desc": "Popup 弹出层：一层固定定位的全屏节点，提供遮罩、层级与 300ms 淡入淡出。内部内容完全由你定义。", "section": "components", "demos": true, "toc": "rail"}-->
+<!--#pre-->
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Popup 弹出层</span></div>
+    <h1 class="banner-title">Popup<span>弹出层</span></h1>
+    <p class="banner-desc">一层固定定位的全屏节点，提供遮罩、层级与 300ms 淡入淡出。内部内容完全由你定义。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill cat">基础控件</span><span class="pill green">v0.2.0</span><span class="pill ">v-model</span><span class="pill ">300ms 过渡</span></div>
+  </div>
+</div>
+<!--#main-->
+<section class="section-block" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="demo-frame">
+    <div class="demo-frame-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span>真实组件 · 可交互</span></div>
+    <div class="demo-stage"><div class="skin"><div data-demo="popup"></div></div></div>
+  </div>
+</section>
+
+<section class="section-block" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>用 <code>v-model</code> 绑定状态；下面是当前预览对应的完整单文件组件。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">popup.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { UiPopup } from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>const open = ref(false);
+<span class="ln">6</span>&lt;/script&gt;
+<span class="ln">7</span>
+<span class="ln">8</span>&lt;template&gt;
+<span class="ln">9</span>    &lt;button @click="open = true"&gt;打开&lt;/button&gt;
+<span class="ln">10</span>
+<span class="ln">11</span>    &lt;ui-popup v-model="open" @click="open = false"&gt;
+<span class="ln">12</span>        &lt;div class="overlay" @click.stop&gt;
+<span class="ln">13</span>            &lt;h3&gt;确认提交？&lt;/h3&gt;
+<span class="ln">14</span>            &lt;button @click="open = false"&gt;好的&lt;/button&gt;
+<span class="ln">15</span>        &lt;/div&gt;
+<span class="ln">16</span>    &lt;/ui-popup&gt;
+<span class="ln">17</span>&lt;/template&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="props">
+  <h2><span class="idx">03</span>属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">v-model / modelValue</td><td class="type">boolean</td><td>false</td><td>是否显示。true 时渐显，false 时渐隐并在 300ms 后置为 none。</td></tr>
+<tr><td class="name">click</td><td class="type">() =&gt; void</td><td>—</td><td>点击遮罩触发。通常在这里关闭弹层。</td></tr>
+<tr><td class="name">默认插槽</td><td class="type">slot</td><td>—</td><td>弹层内容，完全自定义。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+
+
+<section class="section-block" id="dom">
+  <h2><span class="idx">04</span>渲染结构</h2>
+  <p>组件不额外包裹 div，直接输出自定义标签与状态 class。你的选择器面对的就是这层结构。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-popup class="ui-popup" style="position: fixed; inset: 0; z-index: 9999999;"&gt;
+<span class="ln">2</span>    …你的内容…
+<span class="ln">3</span>&lt;/ui-popup&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="style" data-toc-label="自定义样式">
+  <h2><span class="idx">05</span>让它看起来像你的产品</h2>
+  <p>以下是文档预览所用样式，可以直接作为起点。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">popup.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-popup {
+<span class="ln">2</span>  background: rgba(20, 37, 31, .5);
+<span class="ln">3</span>  backdrop-filter: blur(8px);
+<span class="ln">4</span>}
+<span class="ln">5</span>
+<span class="ln">6</span>.overlay-inner {
+<span class="ln">7</span>  height: 100%;
+<span class="ln">8</span>  display: grid;
+<span class="ln">9</span>  place-items: center;
+<span class="ln">10</span>}
+<span class="ln">11</span>
+<span class="ln">12</span>.overlay-card {
+<span class="ln">13</span>  width: min(400px, 100%);
+<span class="ln">14</span>  padding: 28px;
+<span class="ln">15</span>  border-radius: 18px;
+<span class="ln">16</span>  background: #fff;
+<span class="ln">17</span>  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .35);
+<span class="ln">18</span>}</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="notes">
+  <h2><span class="idx">06</span>注意事项</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>点击会冒泡</h4><p>事件绑定在遮罩根节点，点击内容也会触发 click。需要阻止关闭时，在内容容器上加 @click.stop。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>层级固定</h4><p>z-index 为 9999999。若仍被遮挡，检查父级是否创建了新的层叠上下文。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>关闭动画</h4><p>渐隐 300ms 后才 display: none，请勿在此期间强制卸载节点。</p></div></div>
+</section>
+
+<section class="section-block" id="a11y" data-toc-label="无障碍">
+  <h2><span class="idx">07</span>无障碍说明</h2>
+  <div class="tip warn"><span class="ic">!</span><div><h4>使用前请了解</h4><p>未内置焦点锁定与 Esc 关闭。作为对话框使用时，请自行补充 role="dialog"、aria-modal、Esc 处理与焦点回收。</p></div></div>
+</section>
+
+<div class="pager">
+  <a href="input.html"><span class="dir">← 上一篇</span><span class="name">Input 输入框</span></a>
+  <a class="next" href="select.html"><span class="dir">下一篇 →</span><span class="name">Select 下拉选择</span></a>
+</div>

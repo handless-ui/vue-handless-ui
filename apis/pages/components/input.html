@@ -1,0 +1,120 @@
+<!--meta {"title": "Input 输入框 · vue-handless-ui 文档", "desc": "Input 输入框：带格式化与输入过滤的文本输入。聚焦时显示原始值，失焦后按 format 展示，pipe 在每次输入时拦截非法字符。", "section": "components", "demos": true, "toc": "rail"}-->
+<!--#pre-->
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Input 输入框</span></div>
+    <h1 class="banner-title">Input<span>输入框</span></h1>
+    <p class="banner-desc">带格式化与输入过滤的文本输入。聚焦时显示原始值，失焦后按 format 展示，pipe 在每次输入时拦截非法字符。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill cat">基础控件</span><span class="pill green">v0.2.0</span><span class="pill ">v-model</span><span class="pill ">format / pipe</span></div>
+  </div>
+</div>
+<!--#main-->
+<section class="section-block" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="demo-frame">
+    <div class="demo-frame-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span>真实组件 · 可交互</span></div>
+    <div class="demo-stage"><div class="skin"><div data-demo="input"></div></div></div>
+  </div>
+</section>
+
+<section class="section-block" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>用 <code>v-model</code> 绑定状态；下面是当前预览对应的完整单文件组件。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">input.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { UiInput } from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>const amount = ref(520.12);
+<span class="ln">6</span>
+<span class="ln">7</span>const formatMoney = (input: any) =&gt; {
+<span class="ln">8</span>    const num = Number(input);
+<span class="ln">9</span>    if (isNaN(num)) return input;
+<span class="ln">10</span>    return num.toLocaleString("zh-CN", {
+<span class="ln">11</span>        minimumFractionDigits: 2,
+<span class="ln">12</span>        maximumFractionDigits: 2
+<span class="ln">13</span>    });
+<span class="ln">14</span>};
+<span class="ln">15</span>
+<span class="ln">16</span>const onlyNumber = (next: any) =&gt; String(next).replace(/[^\d.]/g, "");
+<span class="ln">17</span>&lt;/script&gt;
+<span class="ln">18</span>
+<span class="ln">19</span>&lt;template&gt;
+<span class="ln">20</span>    &lt;ui-input v-model="amount" :format="formatMoney" :pipe="onlyNumber" /&gt;
+<span class="ln">21</span>&lt;/template&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="props">
+  <h2><span class="idx">03</span>属性</h2>
+  <div class="table-wrap"><table class="api">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+<tr><td class="name">v-model / modelValue</td><td class="type">string | number</td><td>—</td><td>输入框的值。</td></tr>
+<tr><td class="name">update:modelValue</td><td class="type">(value: string | number) =&gt; void</td><td>—</td><td>输入或值被 pipe 修正后触发。</td></tr>
+<tr><td class="name">format</td><td class="type">(input: any) =&gt; any</td><td>原样返回</td><td>仅在失焦展示时调用；聚焦时显示原始值。</td></tr>
+<tr><td class="name">pipe</td><td class="type">(next: any, old: any) =&gt; any</td><td>返回 next</td><td>每次输入时调用，返回值写回输入框。必须返回字符串。</td></tr>
+<tr><td class="name">type</td><td class="type">string</td><td>text</td><td>透传给原生 input 的 type。</td></tr>
+<tr><td class="name">id / name</td><td class="type">string</td><td>—</td><td>原生属性，便于 label for 关联与表单提交。</td></tr>
+<tr><td class="name">placeholder</td><td class="type">string</td><td>—</td><td>原生占位文案。</td></tr>
+<tr><td class="name">disabled / readOnly</td><td class="type">boolean</td><td>false</td><td>透传给原生 input。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td>—</td><td>没有可见 label 时提供可访问名称。</td></tr>
+<tr><td class="name">ariaDescribedby</td><td class="type">string</td><td>—</td><td>关联说明/错误提示元素的 id。</td></tr>
+<tr><td class="name">ariaInvalid</td><td class="type">boolean</td><td>false</td><td>校验失败时输出 aria-invalid="true"。</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+
+
+<section class="section-block" id="dom">
+  <h2><span class="idx">04</span>渲染结构</h2>
+  <p>组件不额外包裹 div，直接输出自定义标签与状态 class。你的选择器面对的就是这层结构。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;input class="ui-input" type="text" id="amount" aria-label="金额" value="520.12"&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="style" data-toc-label="自定义样式">
+  <h2><span class="idx">05</span>让它看起来像你的产品</h2>
+  <p>以下是文档预览所用样式，可以直接作为起点。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">input.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-input {
+<span class="ln">2</span>  width: 100%;
+<span class="ln">3</span>  height: 44px;
+<span class="ln">4</span>  padding: 0 14px;
+<span class="ln">5</span>  border: 1px solid #cfdfd7;
+<span class="ln">6</span>  border-radius: 10px;
+<span class="ln">7</span>  font: inherit;
+<span class="ln">8</span>  color: #1c2b25;
+<span class="ln">9</span>  outline: none;
+<span class="ln">10</span>  transition: border-color .15s, box-shadow .15s;
+<span class="ln">11</span>}
+<span class="ln">12</span>
+<span class="ln">13</span>.ui-input:focus {
+<span class="ln">14</span>  border-color: #42b883;
+<span class="ln">15</span>  box-shadow: 0 0 0 3px #e9f7f1;
+<span class="ln">16</span>}</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="notes">
+  <h2><span class="idx">06</span>注意事项</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>format 不改变值</h4><p>format 只影响失焦时的显示，不回写 modelValue。真正的数据清洗请放在 pipe 或提交时处理。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>pipe 需要幂等</h4><p>每次 modelValue 变化都会经过 pipe。请保证同一输入多次处理结果一致，避免格式化来回抖动。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>必须返回字符串</h4><p>返回值会直接写入 input，返回数字或 undefined 可能导致光标异常。</p></div></div>
+</section>
+
+<section class="section-block" id="a11y" data-toc-label="无障碍">
+  <h2><span class="idx">07</span>无障碍说明</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>已内置</h4><p>渲染原生 input，键盘输入、输入法、读屏与移动端键盘都走浏览器原生能力。组件会把 id、name、disabled、readOnly、aria-label、aria-describedby、aria-invalid 原样透传。</p></div></div>
+  <div class="tip warn"><span class="ic">!</span><div><h4>推荐写法</h4><p>优先用外部 label 的 for 关联 id；没有可见 label 时传 aria-label（对应 ariaLabel 属性）；错误态同时给 ariaInvalid 与 ariaDescribedby。</p></div></div>
+</section>
+
+<div class="pager">
+  <a href="check.html"><span class="dir">← 上一篇</span><span class="name">Check 多选</span></a>
+  <a class="next" href="popup.html"><span class="dir">下一篇 →</span><span class="name">Popup 弹出层</span></a>
+</div>
