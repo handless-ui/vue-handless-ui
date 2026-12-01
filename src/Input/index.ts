@@ -11,10 +11,47 @@ export default defineComponent({
         },
         pipe: {
             type: Function
+        },
+        /** 原生 input 的 type，默认 text */
+        type: {
+            type: String,
+            default: "text"
+        },
+        /** 原生 id，便于和 <label for> 关联 */
+        id: {
+            type: String
+        },
+        /** 原生 name，便于表单提交 */
+        name: {
+            type: String
+        },
+        placeholder: {
+            type: String
+        },
+        disabled: {
+            type: Boolean,
+            default: false
+        },
+        readOnly: {
+            type: Boolean,
+            default: false
+        },
+        /** 无障碍名称，没有可见 label 时传 */
+        ariaLabel: {
+            type: String
+        },
+        /** 关联的说明元素 id */
+        ariaDescribedby: {
+            type: String
+        },
+        /** 是否处于校验失败状态，透传为 aria-invalid */
+        ariaInvalid: {
+            type: Boolean,
+            default: false
         }
     },
     emits: {
-        "update:modelValue": (value: String | Number) => value
+        "update:modelValue": (value: String | Number) => typeof value === "string" || typeof value === "number"
     },
     setup(props, { emit }) {
 
@@ -41,8 +78,16 @@ export default defineComponent({
         return () => {
             return h("input", {
                 value: isInput.value ? inputValue.value : formatFun(inputValue.value),
-                type: "text",
+                type: props.type,
                 class: ["ui-input"],
+                id: props.id,
+                name: props.name,
+                placeholder: props.placeholder,
+                disabled: props.disabled || undefined,
+                readonly: props.readOnly || undefined,
+                "aria-label": props.ariaLabel,
+                "aria-describedby": props.ariaDescribedby,
+                "aria-invalid": props.ariaInvalid ? "true" : undefined,
                 onFocus() {
                     isInput.value = true;
                 },
