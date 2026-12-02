@@ -7,11 +7,14 @@ import UiCheck from "./Check";
 import UiSwitch from "./Switch";
 import UiPopup from "./Popup";
 import UiInput from "./Input";
+import UiSelect from "./Select";
+import UiMultiSelect from "./MultiSelect";
 
 // 导出单独组件
 export {
     UiRadioGroup, UiRadio, UiCheckGroup, UiCheck,
-    UiSwitch, UiPopup, UiInput
+    UiSwitch, UiPopup, UiInput, UiSelect,
+    UiMultiSelect
 };
 
 // 实现 install 方法
@@ -24,5 +27,7 @@ export default {
         app.component(UiSwitch.name as string, UiSwitch);
         app.component(UiPopup.name as string, UiPopup);
         app.component(UiInput.name as string, UiInput);
+        app.component(UiSelect.name as string, UiSelect);
+        app.component(UiMultiSelect.name as string, UiMultiSelect);
     }
 }
