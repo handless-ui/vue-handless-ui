@@ -9,6 +9,8 @@ import type { SelectProps } from "./Select";
 import type { MultiSelectProps } from "./MultiSelect";
 import type { ComboboxProps } from "./Combobox";
 import type { SliderProps } from "./Slider";
+import type { OtpProps } from "./Otp";
+import type { NumberInputProps } from "./NumberInput";
 
 export const UiRadioGroup: DefineComponent<RadioGroupProps>;
 export const UiRadio: DefineComponent<RadioProps>;
@@ -21,6 +23,8 @@ export const UiSelect: DefineComponent<SelectProps>;
 export const UiMultiSelect: DefineComponent<MultiSelectProps>;
 export const UiCombobox: DefineComponent<ComboboxProps>;
 export const UiSlider: DefineComponent<SliderProps>;
+export const UiOtp: DefineComponent<OtpProps>;
+export const UiNumberInput: DefineComponent<NumberInputProps>;
 
 export type { RadioGroupProps, RadioProps } from "./Radio";
 export type { CheckGroupProps, CheckProps } from "./Check";
@@ -31,6 +35,8 @@ export type { SelectProps, SelectOption } from "./Select";
 export type { MultiSelectProps, MultiSelectOption } from "./MultiSelect";
 export type { ComboboxProps, ComboboxOption } from "./Combobox";
 export type { SliderProps } from "./Slider";
+export type { OtpProps } from "./Otp";
+export type { NumberInputProps } from "./NumberInput";
 
 // 脚本标签 / UMD 全局：window.VueHandlessUI
 

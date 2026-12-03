@@ -11,12 +11,15 @@ import UiSelect from "./Select";
 import UiMultiSelect from "./MultiSelect";
 import UiCombobox from "./Combobox";
 import UiSlider from "./Slider";
+import UiOtp from "./Otp";
+import UiNumberInput from "./NumberInput";
 
 // 导出单独组件
 export {
     UiRadioGroup, UiRadio, UiCheckGroup, UiCheck,
     UiSwitch, UiPopup, UiInput, UiSelect,
-    UiMultiSelect, UiCombobox, UiSlider
+    UiMultiSelect, UiCombobox, UiSlider, UiOtp,
+    UiNumberInput
 };
 
 // 实现 install 方法
@@ -33,5 +36,7 @@ export default {
         app.component(UiMultiSelect.name as string, UiMultiSelect);
         app.component(UiCombobox.name as string, UiCombobox);
         app.component(UiSlider.name as string, UiSlider);
+        app.component(UiOtp.name as string, UiOtp);
+        app.component(UiNumberInput.name as string, UiNumberInput);
     }
 }

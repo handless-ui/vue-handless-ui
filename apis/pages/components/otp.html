@@ -1,0 +1,110 @@
+<!--meta {"title": "Otp 验证码 · vue-handless-ui 文档", "desc": "Otp 验证码：N 个真实 input，自动跳格、退格回退、粘贴分发，适合短信与邮箱验证码。", "section": "components", "demos": true, "toc": "rail"}-->
+<!--#pre-->
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Otp 验证码</span></div>
+    <h1 class="banner-title">Otp<span>验证码</span></h1>
+    <p class="banner-desc">验证码输入：N 个真实 input，自动跳格、退格回退、粘贴分发，适合短信与邮箱验证码。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill cat">表单控件</span><span class="pill green">v0.3.0</span><span class="pill ">真实 input · 可粘贴</span><span class="pill ">无样式</span><span class="pill ">键盘 + ARIA</span></div>
+  </div>
+</div>
+<!--#main-->
+<section class="section-block" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="demo-frame">
+    <div class="demo-frame-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span>真实组件 · 可交互</span></div>
+    <div class="demo-stage"><div class="skin"><div data-demo="otp"></div></div></div>
+  </div>
+</section>
+
+<section class="section-block" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>用 <code>v-model</code> 绑定状态；下面是当前预览对应的完整单文件组件。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">otp.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { UiOtp } from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>const code = ref("");
+<span class="ln">6</span>&lt;/script&gt;
+<span class="ln">7</span>
+<span class="ln">8</span>&lt;template&gt;
+<span class="ln">9</span>    &lt;ui-otp v-model="code" :length="6" aria-label="短信验证码" /&gt;
+<span class="ln">10</span>&lt;/template&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="props">
+  <h2><span class="idx">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">v-model / modelValue</td><td class="type">string</td><td>—</td><td>已输入的验证码。</td></tr>
+<tr><td class="name">update:modelValue</td><td class="type">(value: string) =&gt; void</td><td>—</td><td>输入、删除、粘贴后触发。</td></tr>
+<tr><td class="name">change</td><td class="type">(value: string) =&gt; void</td><td>—</td><td>额外抛出的语义事件。</td></tr>
+<tr><td class="name">length</td><td class="type">number</td><td>6</td><td>位数。</td></tr>
+<tr><td class="name">type</td><td class="type">'numeric' | 'text'</td><td>'numeric'</td><td>numeric 只允许数字，text 允许任意文本。</td></tr>
+<tr><td class="name">mask</td><td class="type">boolean</td><td>false</td><td>以密码形式展示。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td>false</td><td>禁用全部格子。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td>'验证码'</td><td>无障碍名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="section-block" id="dom">
+  <h2><span class="idx">04</span>渲染结构</h2>
+  <p>组件不额外包裹 div，直接输出自定义标签、状态 class 与无障碍属性。你的选择器面对的就是这层结构。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-otp class="ui-otp" role="group" aria-label="验证码"
+<span class="ln">2</span>  data-length="6" data-filled="2"&gt;
+<span class="ln">3</span>  &lt;ui-otp-input class="ui-otp-input filled" data-index="0"&gt;
+<span class="ln">4</span>    &lt;input type="text" inputmode="numeric" autocomplete="one-time-code"
+<span class="ln">5</span>      maxlength="1" aria-label="验证码第 1 位" value="1"&gt;
+<span class="ln">6</span>  &lt;/ui-otp-input&gt;
+<span class="ln">7</span>  &lt;ui-otp-input class="ui-otp-input empty" data-index="1"&gt;
+<span class="ln">8</span>    &lt;input type="text" inputmode="numeric" maxlength="1"
+<span class="ln">9</span>      aria-label="验证码第 2 位" value=""&gt;
+<span class="ln">10</span>  &lt;/ui-otp-input&gt;
+<span class="ln">11</span>  &lt;!-- 其余格子同构 --&gt;
+<span class="ln">12</span>&lt;/ui-otp&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="style" data-toc-label="自定义样式">
+  <h2><span class="idx">05</span>让它看起来像你的产品</h2>
+  <p>以下是文档预览所用样式，可以直接作为起点。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">otp.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-otp { display: flex; gap: 10px; }
+<span class="ln">2</span>.ui-otp-input input {
+<span class="ln">3</span>  width: 46px; height: 52px; text-align: center; font-size: 22px;
+<span class="ln">4</span>  font-weight: 600; border: 1px solid @LINE; border-radius: 10px;
+<span class="ln">5</span>  background: @CARD; outline: none;
+<span class="ln">6</span>}
+<span class="ln">7</span>.ui-otp-input.filled input { border-color: @A; color: @A; }
+<span class="ln">8</span>.ui-otp-input input:focus { border-color: @A; box-shadow: 0 0 0 3px @AS; }
+<span class="ln">9</span>.ui-otp.disabled { opacity: .55; }</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="notes">
+  <h2><span class="idx">06</span>注意事项</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>值是拼接字符串</h4><p>回传的是从左到右拼接的结果。清掉中间某一位会让后面的字符前移（「123」清掉第 2 位得到「13」），做逐位校验时请以回传串为准。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>一次输入多字符</h4><p>输入法、浏览器自动填充或粘贴可能一次给出多个字符，组件会依次铺到后面的格子里。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>过滤规则</h4><p><code>type="numeric"</code> 会把非数字字符直接丢弃；<code>type="text"</code> 只过滤换行与制表符。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>密码态</h4><p><code>mask</code> 打开时用 <code>type="password"</code> 展示，但 <code>value</code> 仍是明文。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>手机键盘</h4><p>每格设置了 <code>inputmode</code>，numeric 时直接弹数字键盘；首格带 <code>autocomplete="one-time-code"</code> 以支持系统验证码自动填充。</p></div></div>
+</section>
+
+<section class="section-block" id="a11y" data-toc-label="无障碍">
+  <h2><span class="idx">07</span>无障碍说明</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>已内置</h4><p>根元素 <code>role="group"</code>，每格是真实 <code>input</code>，<code>aria-label</code> 标注「第 N 位」；<kbd>←</kbd><kbd>→</kbd> 换格、<kbd>Home</kbd><kbd>End</kbd> 跳首尾、<kbd>Backspace</kbd> 删当前并回退、<kbd>Delete</kbd> 清当前。</p></div></div>
+  <div class="tip warn"><span class="ic">!</span><div><h4>还需要你补</h4><p>验证失败时请把错误文案放进独立元素，并用 <code>aria-describedby</code> 关联到每格或整组，组件本身不产出校验状态。</p></div></div>
+</section>
+
+<div class="pager">
+  <a href="slider.html"><span class="dir">← 上一篇</span><span class="name">Slider 滑块</span></a>
+  <a class="next" href="numberinput.html"><span class="dir">下一篇 →</span><span class="name">NumberInput 数字输入</span></a>
+</div>
