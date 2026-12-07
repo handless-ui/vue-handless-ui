@@ -13,6 +13,8 @@ import type { OtpProps } from "./Otp";
 import type { NumberInputProps } from "./NumberInput";
 import type { TagInputProps } from "./TagInput";
 import type { RatingProps } from "./Rating";
+import type { FileUploadProps } from "./FileUpload";
+import type { MentionProps } from "./Mention";
 
 export const UiRadioGroup: DefineComponent<RadioGroupProps>;
 export const UiRadio: DefineComponent<RadioProps>;
@@ -29,6 +31,8 @@ export const UiOtp: DefineComponent<OtpProps>;
 export const UiNumberInput: DefineComponent<NumberInputProps>;
 export const UiTagInput: DefineComponent<TagInputProps>;
 export const UiRating: DefineComponent<RatingProps>;
+export const UiFileUpload: DefineComponent<FileUploadProps>;
+export const UiMention: DefineComponent<MentionProps>;
 
 export type { RadioGroupProps, RadioProps } from "./Radio";
 export type { CheckGroupProps, CheckProps } from "./Check";
@@ -43,6 +47,8 @@ export type { OtpProps } from "./Otp";
 export type { NumberInputProps } from "./NumberInput";
 export type { TagInputProps } from "./TagInput";
 export type { RatingProps } from "./Rating";
+export type { FileUploadProps, UploadFileItem } from "./FileUpload";
+export type { MentionProps, MentionOption } from "./Mention";
 
 // 脚本标签 / UMD 全局：window.VueHandlessUI
 

@@ -15,13 +15,16 @@ import UiOtp from "./Otp";
 import UiNumberInput from "./NumberInput";
 import UiTagInput from "./TagInput";
 import UiRating from "./Rating";
+import UiFileUpload from "./FileUpload";
+import UiMention from "./Mention";
 
 // 导出单独组件
 export {
     UiRadioGroup, UiRadio, UiCheckGroup, UiCheck,
     UiSwitch, UiPopup, UiInput, UiSelect,
     UiMultiSelect, UiCombobox, UiSlider, UiOtp,
-    UiNumberInput, UiTagInput, UiRating
+    UiNumberInput, UiTagInput, UiRating, UiFileUpload,
+    UiMention
 };
 
 // 实现 install 方法
@@ -42,5 +45,7 @@ export default {
         app.component(UiNumberInput.name as string, UiNumberInput);
         app.component(UiTagInput.name as string, UiTagInput);
         app.component(UiRating.name as string, UiRating);
+        app.component(UiFileUpload.name as string, UiFileUpload);
+        app.component(UiMention.name as string, UiMention);
     }
 }
