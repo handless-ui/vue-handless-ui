@@ -16,6 +16,7 @@ import type { RatingProps } from "./Rating";
 import type { FileUploadProps } from "./FileUpload";
 import type { MentionProps } from "./Mention";
 import type { DialogProps, AlertDialogProps, DrawerProps } from "./Dialog";
+import type { PopoverProps } from "./Popover";
 
 export const UiRadioGroup: DefineComponent<RadioGroupProps>;
 export const UiRadio: DefineComponent<RadioProps>;
@@ -37,6 +38,7 @@ export const UiMention: DefineComponent<MentionProps>;
 export const UiDialog: DefineComponent<DialogProps>;
 export const UiAlertDialog: DefineComponent<AlertDialogProps>;
 export const UiDrawer: DefineComponent<DrawerProps>;
+export const UiPopover: DefineComponent<PopoverProps>;
 
 export type { RadioGroupProps, RadioProps } from "./Radio";
 export type { CheckGroupProps, CheckProps } from "./Check";
@@ -54,6 +56,7 @@ export type { RatingProps } from "./Rating";
 export type { FileUploadProps, UploadFileItem } from "./FileUpload";
 export type { MentionProps, MentionOption } from "./Mention";
 export type { DialogProps, AlertDialogProps, DrawerProps } from "./Dialog";
+export type { PopoverProps } from "./Popover";
 
 // 脚本标签 / UMD 全局：window.VueHandlessUI
 

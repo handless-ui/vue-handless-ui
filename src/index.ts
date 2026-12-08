@@ -20,6 +20,7 @@ import UiMention from "./Mention";
 import UiDialog from "./Dialog";
 import UiAlertDialog from "./Dialog/alertdialog";
 import UiDrawer from "./Dialog/drawer";
+import UiPopover from "./Popover";
 
 // 导出单独组件
 export {
@@ -27,7 +28,8 @@ export {
     UiSwitch, UiPopup, UiInput, UiSelect,
     UiMultiSelect, UiCombobox, UiSlider, UiOtp,
     UiNumberInput, UiTagInput, UiRating, UiFileUpload,
-    UiMention, UiDialog, UiAlertDialog, UiDrawer
+    UiMention, UiDialog, UiAlertDialog, UiDrawer,
+    UiPopover
 };
 
 // 实现 install 方法
@@ -53,5 +55,6 @@ export default {
         app.component(UiDialog.name as string, UiDialog);
         app.component(UiAlertDialog.name as string, UiAlertDialog);
         app.component(UiDrawer.name as string, UiDrawer);
+        app.component(UiPopover.name as string, UiPopover);
     }
 }
