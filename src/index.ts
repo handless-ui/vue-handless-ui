@@ -17,6 +17,7 @@ import UiTagInput from "./TagInput";
 import UiRating from "./Rating";
 import UiFileUpload from "./FileUpload";
 import UiMention from "./Mention";
+import UiDialog from "./Dialog";
 
 // 导出单独组件
 export {
@@ -24,7 +25,7 @@ export {
     UiSwitch, UiPopup, UiInput, UiSelect,
     UiMultiSelect, UiCombobox, UiSlider, UiOtp,
     UiNumberInput, UiTagInput, UiRating, UiFileUpload,
-    UiMention
+    UiMention, UiDialog
 };
 
 // 实现 install 方法
@@ -47,5 +48,6 @@ export default {
         app.component(UiRating.name as string, UiRating);
         app.component(UiFileUpload.name as string, UiFileUpload);
         app.component(UiMention.name as string, UiMention);
+        app.component(UiDialog.name as string, UiDialog);
     }
 }
