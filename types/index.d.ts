@@ -35,6 +35,7 @@ export const UiRating: DefineComponent<RatingProps>;
 export const UiFileUpload: DefineComponent<FileUploadProps>;
 export const UiMention: DefineComponent<MentionProps>;
 export const UiDialog: DefineComponent<DialogProps>;
+export const UiAlertDialog: DefineComponent<AlertDialogProps>;
 
 export type { RadioGroupProps, RadioProps } from "./Radio";
 export type { CheckGroupProps, CheckProps } from "./Check";

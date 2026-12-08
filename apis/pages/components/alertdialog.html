@@ -1,0 +1,116 @@
+<!--meta {"title": "AlertDialog 确认弹窗 · vue-handless-ui 文档", "desc": "确认弹窗：与 Dialog 同一套底座，但 Esc 和点击遮罩都不关闭，必须点面板里的按钮才能走，适合删除、支付这类不可轻率取消的动作。", "section": "components", "demos": true, "toc": "rail"}-->
+<!--#pre-->
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>AlertDialog 确认弹窗</span></div>
+    <h1 class="banner-title">AlertDialog<span>确认弹窗</span></h1>
+    <p class="banner-desc">确认弹窗：与 Dialog 同一套底座，但 Esc 和点击遮罩都不关闭，必须点面板里的按钮才能走，适合删除、支付这类不可轻率取消的动作。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill cat">浮层</span><span class="pill green">v0.3.0</span><span class="pill ">强制确认</span><span class="pill ">无样式</span><span class="pill ">键盘 + ARIA</span></div>
+  </div>
+</div>
+<!--#main-->
+<section class="section-block" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="demo-frame">
+    <div class="demo-frame-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span>真实组件 · 可交互</span></div>
+    <div class="demo-stage"><div class="skin"><div data-demo="alertdialog"></div></div></div>
+  </div>
+</section>
+
+<section class="section-block" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>面板里的按钮由你自己写，点按钮时把 <code>open</code> 置为 <code>false</code>。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">alertdialog.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { UiAlertDialog } from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>const open = ref(false);
+<span class="ln">6</span>&lt;/script&gt;
+<span class="ln">7</span>
+<span class="ln">8</span>&lt;template&gt;
+<span class="ln">9</span>    &lt;button @click="open = true"&gt;删除项目&lt;/button&gt;
+<span class="ln">10</span>    &lt;ui-alert-dialog
+<span class="ln">11</span>        v-model:open="open"
+<span class="ln">12</span>        title="删除项目"
+<span class="ln">13</span>        description="项目下的 12 个文件会一并删除，且无法恢复。"
+<span class="ln">14</span>    &gt;
+<span class="ln">15</span>        &lt;button @click="open = false"&gt;取消&lt;/button&gt;
+<span class="ln">16</span>        &lt;button class="danger" @click="open = false"&gt;确认删除&lt;/button&gt;
+<span class="ln">17</span>    &lt;/ui-alert-dialog&gt;
+<span class="ln">18</span>&lt;/template&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="props">
+  <h2><span class="idx">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">v-model:open / open</td><td class="type">boolean</td><td class="req">false</td><td>是否打开。</td></tr>
+<tr><td class="name">update:open</td><td class="type">(open: boolean) =&amp;gt; void</td><td class="req">—</td><td>只能由面板内按钮主动请求关闭。</td></tr>
+<tr><td class="name">title</td><td class="type">string</td><td class="req">—</td><td>标题。</td></tr>
+<tr><td class="name">description</td><td class="type">string</td><td class="req">—</td><td>说明。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>没有 title / description 时的无障碍名称。</td></tr>
+<tr><td class="name">slots</td><td class="type">default</td><td class="req">—</td><td>面板正文，通常放按钮组。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="section-block" id="dom">
+  <h2><span class="idx">04</span>渲染结构</h2>
+  <p>结构与 Dialog 一致，只把前缀换成 <code>ui-alertdialog-*</code>，根节点角色是 <code>alertdialog</code>。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;div class="ui-alertdialog open" data-placement="center" data-state="open"
+<span class="ln">2</span>  role="alertdialog" aria-modal="true" aria-labelledby="…-title" aria-describedby="…-desc"&gt;
+<span class="ln">3</span>  &lt;div class="ui-alertdialog-overlay" aria-hidden="true"&gt;&lt;/div&gt;
+<span class="ln">4</span>  &lt;div class="ui-alertdialog-content" tabindex="-1"&gt;
+<span class="ln">5</span>    &lt;div id="…-title" class="ui-alertdialog-title"&gt;删除项目&lt;/div&gt;
+<span class="ln">6</span>    &lt;div id="…-desc" class="ui-alertdialog-description"&gt;…无法恢复。&lt;/div&gt;
+<span class="ln">7</span>    &lt;div class="ui-alertdialog-body"&gt;
+<span class="ln">8</span>      &lt;button&gt;取消&lt;/button&gt;&lt;button class="danger"&gt;确认删除&lt;/button&gt;
+<span class="ln">9</span>    &lt;/div&gt;
+<span class="ln">10</span>  &lt;/div&gt;
+<span class="ln">11</span>&lt;/div&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="style" data-toc-label="自定义样式">
+  <h2><span class="idx">05</span>让它看起来像你的产品</h2>
+  <p>以下是文档预览所用样式，可以直接作为起点。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">alertdialog.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-alertdialog { position: fixed; inset: 0; z-index: 60; }
+<span class="ln">2</span>.ui-alertdialog-overlay {
+<span class="ln">3</span>  position: absolute; inset: 0; background: rgba(15,17,21,.42);
+<span class="ln">4</span>}
+<span class="ln">5</span>.ui-alertdialog-content {
+<span class="ln">6</span>  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+<span class="ln">7</span>  width: min(420px, calc(100vw - 32px)); padding: 22px; border-radius: 14px;
+<span class="ln">8</span>  background: @CARD; box-shadow: 0 24px 60px rgba(15,17,21,.24);
+<span class="ln">9</span>}
+<span class="ln">10</span>.ui-alertdialog-title { font-weight: 600; font-size: 16px; color: @INK; }
+<span class="ln">11</span>.ui-alertdialog-description { margin-top: 8px; font-size: 13px; color: @INK2; }
+<span class="ln">12</span>.ui-alertdialog-body { margin-top: 16px; display: flex; gap: 10px; justify-content: flex-end; }</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="notes">
+  <h2><span class="idx">06</span>注意事项</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>没有关闭按钮</h4><p>AlertDialog 默认不输出右上角 ×，也不响应 Esc 与遮罩点击——这是它与 Dialog 唯一的语义差别，需要「随手可关」请改用 Dialog。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>按钮自己写</h4><p>组件不内置「确定 / 取消」按钮，文案、顺序、危险色都由业务决定；记得两个按钮都调关闭。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>适合的场景</h4><p>删除、解绑、支付确认、权限变更等不可轻率取消的动作；纯信息展示用 Dialog 更合适。</p></div></div>
+</section>
+
+<section class="section-block" id="a11y" data-toc-label="无障碍">
+  <h2><span class="idx">07</span>无障碍说明</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>已内置</h4><p>根节点 <code>role="alertdialog"</code> + <code>aria-modal</code>，焦点打开即进面板并被困住，<kbd>Esc</kbd> 被忽略，读屏会把它当作需要立即确认的弹窗播报。</p></div></div>
+  <div class="tip warn"><span class="ic">!</span><div><h4>还需要你补</h4><p>把「后果」写进 <code>description</code>；两个按钮请给清晰的可访问名称（不要只写「是 / 否」），并把默认焦点落在更安全的「取消」上。</p></div></div>
+</section>
+
+<div class="pager">
+  <a href="dialog.html"><span class="dir">← 上一篇</span><span class="name">Dialog 对话框</span></a>
+  <a class="next" href="drawer.html"><span class="dir">下一篇 →</span><span class="name">Drawer 抽屉</span></a>
+</div>
