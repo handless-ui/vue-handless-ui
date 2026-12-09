@@ -1,0 +1,115 @@
+<!--meta {"title": "Tabs 标签页 · vue-handless-ui 文档", "desc": "标签页：横向或纵向的标签列表，方向键移动即切换，面板与标签用 aria-controls / aria-labelledby 关联。", "section": "components", "demos": true, "toc": "rail"}-->
+<!--#pre-->
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Tabs 标签页</span></div>
+    <h1 class="banner-title">Tabs<span>标签页</span></h1>
+    <p class="banner-desc">标签页：横向或纵向的标签列表，方向键移动即切换，面板与标签用 aria-controls / aria-labelledby 关联。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill cat">折叠与导航</span><span class="pill green">v0.3.0</span><span class="pill ">横向 / 纵向</span><span class="pill ">无样式</span><span class="pill ">键盘 + ARIA</span></div>
+  </div>
+</div>
+<!--#main-->
+<section class="section-block" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="demo-frame">
+    <div class="demo-frame-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span>真实组件 · 可交互</span></div>
+    <div class="demo-stage"><div class="skin"><div data-demo="tabs"></div></div></div>
+  </div>
+</section>
+
+<section class="section-block" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>受控：<code>v-model</code> 绑定激活 key；面板内容用作用域插槽按 <code>item</code> 渲染。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">tabs.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { UiTabs } from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>const value = ref("overview");
+<span class="ln">6</span>const items = [
+<span class="ln">7</span>    { key: "overview", label: "概览" },
+<span class="ln">8</span>    { key: "activity", label: "动态" },
+<span class="ln">9</span>    { key: "settings", label: "设置" }
+<span class="ln">10</span>];
+<span class="ln">11</span>&lt;/script&gt;
+<span class="ln">12</span>
+<span class="ln">13</span>&lt;template&gt;
+<span class="ln">14</span>    &lt;ui-tabs v-model="value" :items="items" aria-label="项目视图"&gt;
+<span class="ln">15</span>        &lt;template #default="{ item }"&gt;&lt;span v-text="item.label"&gt;&lt;/span&gt; 的内容&lt;/template&gt;
+<span class="ln">16</span>    &lt;/ui-tabs&gt;
+<span class="ln">17</span>&lt;/template&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="props">
+  <h2><span class="idx">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">items</td><td class="type">TabItemData[]</td><td class="req">[]</td><td>每项：<code>key</code> / <code>label</code> / <code>disabled</code>。</td></tr>
+<tr><td class="name">v-model / modelValue</td><td class="type">string</td><td class="req">—</td><td>当前激活的 key。</td></tr>
+<tr><td class="name">update:modelValue</td><td class="type">(key: string) =&amp;gt; void</td><td class="req">—</td><td>点击或方向键切换时触发。</td></tr>
+<tr><td class="name">orientation</td><td class="type">'horizontal' | 'vertical'</td><td class="req">'horizontal'</td><td>标签排列方向。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>tablist 的名称。</td></tr>
+<tr><td class="name">slots</td><td class="type">default({ item })</td><td class="req">—</td><td>面板内容。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="section-block" id="dom">
+  <h2><span class="idx">04</span>渲染结构</h2>
+  <p>标签列表 <code>ui-tabs-list</code> 是 <code>role="tablist"</code>，每个标签 <code>ui-tabs-trigger</code> 是 <code>role="tab"</code>，面板 <code>ui-tabs-panel</code> 是 <code>role="tabpanel"</code>。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-tabs class="ui-tabs horizontal" data-orientation="horizontal"&gt;
+<span class="ln">2</span>  &lt;ui-tabs-list class="ui-tabs-list" role="tablist" aria-orientation="horizontal" aria-label="项目视图"&gt;
+<span class="ln">3</span>    &lt;ui-tabs-trigger class="ui-tabs-trigger selected" id="…-tab" role="tab" tabindex="0"
+<span class="ln">4</span>      data-ui-roving="true" aria-selected="true" aria-controls="…-panel"&gt;概览&lt;/ui-tabs-trigger&gt;
+<span class="ln">5</span>    &lt;ui-tabs-trigger class="ui-tabs-trigger " role="tab" tabindex="-1"
+<span class="ln">6</span>      data-ui-roving="true" aria-selected="false" aria-controls="…-panel"&gt;动态&lt;/ui-tabs-trigger&gt;
+<span class="ln">7</span>  &lt;/ui-tabs-list&gt;
+<span class="ln">8</span>  &lt;ui-tabs-panel class="ui-tabs-panel" id="…-panel" role="tabpanel"
+<span class="ln">9</span>    aria-labelledby="…-tab" tabindex="0"&gt;…&lt;/ui-tabs-panel&gt;
+<span class="ln">10</span>&lt;/ui-tabs&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="style" data-toc-label="自定义样式">
+  <h2><span class="idx">05</span>让它看起来像你的产品</h2>
+  <p>以下是文档预览所用样式，可以直接作为起点。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">tabs.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-tabs { display: grid; gap: 12px; }
+<span class="ln">2</span>.ui-tabs-list { display: flex; gap: 4px; border-bottom: 1px solid @LINE; }
+<span class="ln">3</span>.ui-tabs.vertical { grid-template-columns: 160px minmax(0, 1fr); align-items: start; }
+<span class="ln">4</span>.ui-tabs.vertical .ui-tabs-list { flex-direction: column; border-bottom: 0; border-right: 1px solid @LINE; }
+<span class="ln">5</span>.ui-tabs-trigger {
+<span class="ln">6</span>  padding: 9px 14px; border: 0; background: none; color: @INK3;
+<span class="ln">7</span>  font: inherit; cursor: pointer; outline: none; border-radius: 8px 8px 0 0;
+<span class="ln">8</span>}
+<span class="ln">9</span>.ui-tabs-trigger.selected { color: @A; background: @SUB; box-shadow: inset 0 -2px 0 @A; }
+<span class="ln">10</span>.ui-tabs.vertical .ui-tabs-trigger.selected { box-shadow: inset 2px 0 0 @A; border-radius: 8px 0 0 8px; }
+<span class="ln">11</span>.ui-tabs-trigger.disabled { opacity: .5; cursor: not-allowed; }
+<span class="ln">12</span>.ui-tabs-panel { padding: 4px 2px; font-size: 13px; color: @INK2; line-height: 1.7; outline: none; }
+<span class="ln">13</span>.ui-tabs-panel:focus-visible { outline: 2px solid @A; outline-offset: 2px; }</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="notes">
+  <h2><span class="idx">06</span>注意事项</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>自动激活</h4><p>方向键移动焦点时会立即切换面板（不做「先移动再按 Enter」），这是大多数产品的习惯；若你需要手动激活，请在 <code>onChange</code> 里做节流或改造成本组件源码。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>只渲染当前面板</h4><p>非激活面板不会保留在 DOM 里，表单状态会丢；需要保活请把内容放在外层并自己控制显隐。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>方向不响应变化</h4><p>Vue 侧的 roving 方向在挂载时确定，运行期改 <code>orientation</code> 不会重算；React 侧每次渲染都会用新值。需要动态切换请整块重挂。</p></div></div>
+</section>
+
+<section class="section-block" id="a11y" data-toc-label="无障碍">
+  <h2><span class="idx">07</span>无障碍说明</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>已内置</h4><p>tablist / tab / tabpanel 语义齐全，<code>aria-selected</code>、<code>aria-controls</code>、<code>aria-labelledby</code> 自动关联；<kbd>←</kbd><kbd>→</kbd>（纵向为上下）在标签间移动并激活，<kbd>Home</kbd><kbd>End</kbd> 跳首尾，面板可聚焦。</p></div></div>
+  <div class="tip warn"><span class="ic">!</span><div><h4>还需要你补</h4><p>给 <code>ariaLabel</code> 一个能说明「这组标签是什么」的名字；标签文案要短，别把整句描述塞进 tab。</p></div></div>
+</section>
+
+<div class="pager">
+  <a href="accordion.html"><span class="dir">← 上一篇</span><span class="name">Accordion 手风琴</span></a>
+  <a class="next" href="tree.html"><span class="dir">下一篇 →</span><span class="name">Tree 树形选择</span></a>
+</div>

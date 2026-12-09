@@ -25,7 +25,7 @@
       <a href="./components/switch.html" class="">组件</a>
     </nav>
     <div class="topbar-right">
-      <span class="ver">v0.4.0</span>
+      <span class="ver">v0.5.0</span>
       <a class="btn small" href="https://github.com/handless-ui/vue-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -78,9 +78,17 @@
   </div>
   <h5>折叠与导航</h5>
   <div class="group">
+    <a href="./components/collapsible.html" class=""><span class="dot"></span>Collapsible 折叠面板</a>
+    <a href="./components/accordion.html" class=""><span class="dot"></span>Accordion 手风琴</a>
+    <a href="./components/tabs.html" class=""><span class="dot"></span>Tabs 标签页</a>
   </div>
   <h5>数据展示</h5>
   <div class="group">
+    <a href="./components/tree.html" class=""><span class="dot"></span>Tree 树形选择</a>
+    <a href="./components/virtuallist.html" class=""><span class="dot"></span>VirtualList 虚拟列表</a>
+    <a href="./components/infinite-scroll.html" class=""><span class="dot"></span>InfiniteScroll 触底加载</a>
+    <a href="./components/cascader.html" class=""><span class="dot"></span>Cascader 级联选择</a>
+    <a href="./components/treeselect.html" class=""><span class="dot"></span>TreeSelect 树形下拉</a>
   </div>
   <div class="foot">无头组件，零默认样式。<br>所有外观由你的 CSS 决定。</div>
 </aside>
@@ -101,7 +109,7 @@
       <div class="hero-stats">
         <span><strong>30</strong>个组件</span>
         <span><strong>0</strong>行默认 CSS</span>
-        <span><strong>v0.4.0</strong>当前版本</span>
+        <span><strong>v0.5.0</strong>当前版本</span>
         <span><strong>MIT</strong>开源协议</span>
       </div>
     </div>
@@ -154,7 +162,389 @@
       <h2>三十个积木，分五类摆好。</h2>
       <p>按基础控件、表单控件、浮层、折叠与导航、数据展示分成五类。每个组件都有可交互预览、完整属性表、真实渲染结构与样式示例。</p>
     </div>
-        <div class="comp-group"><div class="comp-group"><div class="comp-group"><div class="comp-group"><div class="comp-group">
+        <div class="comp-group">
+      <div class="comp-group-head"><h3>基础控件</h3><span class="count">05</span><span class="rule"></span></div>
+      <div class="comp-grid">
+      <a class="comp-item" href="./components/switch.html">
+        <span class="num">01</span>
+        <div>
+          <h3>Switch<span class="zh">开关</span></h3>
+          <p>布尔状态的双态切换</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/radio.html">
+        <span class="num">02</span>
+        <div>
+          <h3>Radio<span class="zh">单选</span></h3>
+          <p>互斥选项中选择一个</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/check.html">
+        <span class="num">03</span>
+        <div>
+          <h3>Check<span class="zh">多选</span></h3>
+          <p>在若干选项中多选</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/input.html">
+        <span class="num">04</span>
+        <div>
+          <h3>Input<span class="zh">输入框</span></h3>
+          <p>带格式化与过滤的输入</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/popup.html">
+        <span class="num">05</span>
+        <div>
+          <h3>Popup<span class="zh">弹出层</span></h3>
+          <p>全屏遮罩与淡入淡出</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      </div>
+    </div>
+    <div class="comp-group">
+      <div class="comp-group-head"><h3>表单控件</h3><span class="count">10</span><span class="rule"></span></div>
+      <div class="comp-grid">
+      <a class="comp-item" href="./components/select.html">
+        <span class="num">06</span>
+        <div>
+          <h3>Select<span class="zh">下拉选择</span></h3>
+          <p>options 驱动，键盘可穿梭</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/multiselect.html">
+        <span class="num">07</span>
+        <div>
+          <h3>MultiSelect<span class="zh">下拉多选</span></h3>
+          <p>选中不关闭，回传新数组</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/combobox.html">
+        <span class="num">08</span>
+        <div>
+          <h3>Combobox<span class="zh">可输入下拉</span></h3>
+          <p>边输边过滤的长列表</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/slider.html">
+        <span class="num">09</span>
+        <div>
+          <h3>Slider<span class="zh">滑块</span></h3>
+          <p>单值与范围，触摸鼠标同源</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/otp.html">
+        <span class="num">10</span>
+        <div>
+          <h3>Otp<span class="zh">验证码</span></h3>
+          <p>自动跳格、整段粘贴</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/numberinput.html">
+        <span class="num">11</span>
+        <div>
+          <h3>NumberInput<span class="zh">数字输入</span></h3>
+          <p>按钮与键盘共用步进</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/taginput.html">
+        <span class="num">12</span>
+        <div>
+          <h3>TagInput<span class="zh">标签输入</span></h3>
+          <p>回车成词、去重与上限</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/rating.html">
+        <span class="num">13</span>
+        <div>
+          <h3>Rating<span class="zh">评分</span></h3>
+          <p>整星与半星，键盘可调</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/fileupload.html">
+        <span class="num">14</span>
+        <div>
+          <h3>FileUpload<span class="zh">文件上传</span></h3>
+          <p>队列与校验，不发请求</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/mention.html">
+        <span class="num">15</span>
+        <div>
+          <h3>Mention<span class="zh">提及输入</span></h3>
+          <p>触发符弹出候选并插入</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      </div>
+    </div>
+    <div class="comp-group">
+      <div class="comp-group-head"><h3>浮层</h3><span class="count">07</span><span class="rule"></span></div>
+      <div class="comp-grid">
+      <a class="comp-item" href="./components/dialog.html">
+        <span class="num">16</span>
+        <div>
+          <h3>Dialog<span class="zh">对话框</span></h3>
+          <p>遮罩与焦点陷阱，Esc 可关</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/alertdialog.html">
+        <span class="num">17</span>
+        <div>
+          <h3>AlertDialog<span class="zh">确认弹窗</span></h3>
+          <p>Esc 与遮罩都不关，强制确认</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/drawer.html">
+        <span class="num">18</span>
+        <div>
+          <h3>Drawer<span class="zh">抽屉</span></h3>
+          <p>四个方向滑出，PC / 移动通用</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/popover.html">
+        <span class="num">19</span>
+        <div>
+          <h3>Popover<span class="zh">气泡浮层</span></h3>
+          <p>自动翻转定位的轻浮层</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/dropdownmenu.html">
+        <span class="num">20</span>
+        <div>
+          <h3>DropdownMenu<span class="zh">下拉菜单</span></h3>
+          <p>roving tabindex 的命令列表</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/contextmenu.html">
+        <span class="num">21</span>
+        <div>
+          <h3>ContextMenu<span class="zh">右键菜单</span></h3>
+          <p>右键 / Shift+F10 呼出</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/toast.html">
+        <span class="num">22</span>
+        <div>
+          <h3>Toast<span class="zh">轻提示</span></h3>
+          <p>aria-live 播报，到点自动消失</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      </div>
+    </div>
+    <div class="comp-group">
+      <div class="comp-group-head"><h3>折叠与导航</h3><span class="count">03</span><span class="rule"></span></div>
+      <div class="comp-grid">
+      <a class="comp-item" href="./components/collapsible.html">
+        <span class="num">23</span>
+        <div>
+          <h3>Collapsible<span class="zh">折叠面板</span></h3>
+          <p>单块内容开合，aria-expanded 自带</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/accordion.html">
+        <span class="num">24</span>
+        <div>
+          <h3>Accordion<span class="zh">手风琴</span></h3>
+          <p>多项折叠，单开 / 多开可选</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/tabs.html">
+        <span class="num">25</span>
+        <div>
+          <h3>Tabs<span class="zh">标签页</span></h3>
+          <p>横向 / 纵向，方向键即切换</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      </div>
+    </div>
+    <div class="comp-group">
+      <div class="comp-group-head"><h3>数据展示</h3><span class="count">05</span><span class="rule"></span></div>
+      <div class="comp-grid">
+      <a class="comp-item" href="./components/tree.html">
+        <span class="num">26</span>
+        <div>
+          <h3>Tree<span class="zh">树形选择</span></h3>
+          <p>层级展开与多选，aria-level 齐全</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/virtuallist.html">
+        <span class="num">27</span>
+        <div>
+          <h3>VirtualList<span class="zh">虚拟列表</span></h3>
+          <p>固定行高，几千条也不卡</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/infinite-scroll.html">
+        <span class="num">28</span>
+        <div>
+          <h3>InfiniteScroll<span class="zh">触底加载</span></h3>
+          <p>滚到底部触发一次，loading 去重</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/cascader.html">
+        <span class="num">29</span>
+        <div>
+          <h3>Cascader<span class="zh">级联选择</span></h3>
+          <p>多列联动，叶子才提交</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="comp-item" href="./components/treeselect.html">
+        <span class="num">30</span>
+        <div>
+          <h3>TreeSelect<span class="zh">树形下拉</span></h3>
+          <p>触发器 + 可选树，点叶子选中</p>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">快速开始</span>
+      <h2>三步之后，<br>它就是你自己的组件。</h2>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <span class="n">01</span>
+        <div>
+          <h4>安装</h4>
+          <p>Vue 3.3 及以上，任意包管理器。</p>
+          <div class="code">
+<div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">terminal</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+<pre><code><span class="ln">1</span>npm install --save vue-handless-ui</code></pre>
+</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <span class="n">02</span>
+        <div>
+          <h4>引入并绑定 v-model</h4>
+          <p>组件遵循 Vue 3 的双向绑定约定：modelValue + update:modelValue。</p>
+          <div class="code">
+<div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">NightMode.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+<pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { UiSwitch } from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>const on = ref(false);
+<span class="ln">6</span>&lt;/script&gt;
+<span class="ln">7</span>
+<span class="ln">8</span>&lt;template&gt;
+<span class="ln">9</span>    &lt;ui-switch v-model="on"&gt;夜间模式&lt;/ui-switch&gt;
+<span class="ln">10</span>&lt;/template&gt;</code></pre>
+</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <span class="n">03</span>
+        <div>
+          <h4>写一份自己的样式</h4>
+          <p>组件渲染 <code>&lt;ui-switch class="ui-switch on"&gt;</code>，按状态类名编写即可。</p>
+          <div class="code">
+<div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">switch.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+<pre><code><span class="ln">1</span>.ui-switch {
+<span class="ln">2</span>  display: inline-flex;
+<span class="ln">3</span>  width: 48px;
+<span class="ln">4</span>  height: 28px;
+<span class="ln">5</span>  padding: 3px;
+<span class="ln">6</span>  border-radius: 999px;
+<span class="ln">7</span>  background: #dbe9e3;
+<span class="ln">8</span>  transition: background .2s;
+<span class="ln">9</span>}
+<span class="ln">10</span>
+<span class="ln">11</span>.ui-switch.on { background: #42b883; }
+<span class="ln">12</span>
+<span class="ln">13</span>.ui-switch::after {
+<span class="ln">14</span>  content: "";
+<span class="ln">15</span>  width: 22px;
+<span class="ln">16</span>  height: 22px;
+<span class="ln">17</span>  border-radius: 50%;
+<span class="ln">18</span>  background: #fff;
+<span class="ln">19</span>  transition: transform .2s;
+<span class="ln">20</span>}
+<span class="ln">21</span>
+<span class="ln">22</span>.ui-switch.on::after { transform: translateX(20px); }</code></pre>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <span class="kicker">设计原则</span>
+        <h2 style="font-size:30px;letter-spacing:-.03em;line-height:1.3;margin:12px 0 14px">不替你做设计，<br>只替你处理麻烦的部分。</h2>
+        <p style="color:var(--ink-2);font-size:14.5px;margin:0">键盘、焦点、受控状态、数组增删、弹层过渡——这些琐碎但容易写错的部分由库完成。视觉决策永远是使用者的工作。</p>
+        <a class="btn" style="margin-top:22px" href="./guide/styling.html">看看样式该怎么写 →</a>
+      </div>
+      <div>
+        <div class="code">
+<div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">PlanPicker.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+<pre><code><span class="ln">1</span>&lt;!-- 你只需要描述外观，行为由库处理 --&gt;
+<span class="ln">2</span>&lt;ui-radio-group v-model="plan"&gt;
+<span class="ln">3</span>    &lt;ui-radio value="starter"&gt;基础版&lt;/ui-radio&gt;
+<span class="ln">4</span>    &lt;ui-radio value="pro"&gt;专业版&lt;/ui-radio&gt;
+<span class="ln">5</span>&lt;/ui-radio-group&gt;
+<span class="ln">6</span>
+<span class="ln">7</span>&lt;style scoped&gt;
+<span class="ln">8</span>.ui-radio { display: flex; gap: 10px; padding: 10px 0; }
+<span class="ln">9</span>.ui-radio.checked { color: #2f8f66; }
+<span class="ln">10</span>&lt;/style&gt;</code></pre>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="border-bottom:0">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+    <div>
+      <h2 style="margin:0 0 8px;font-size:26px;letter-spacing:-.03em">准备好接入了吗？</h2>
+      <p style="margin:0;color:var(--ink-2);font-size:14px">从安装指南开始，或者直接看一个完整组件的写法。</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn primary" href="./guide/installation.html">安装指南 →</a>
+      <a class="btn" href="./components/switch.html">Switch 组件</a>
+    </div>
+  </div>
+</section>
 </main>
 
 
@@ -186,7 +576,7 @@
   </div>
   <div class="footer-bottom">
     <span>© <span data-year>2025</span> handless-ui · MIT License</span>
-    <span>v0.4.0 · 为 Vue 3 而写</span>
+    <span>v0.5.0 · 为 Vue 3 而写</span>
   </div>
 </footer>
 

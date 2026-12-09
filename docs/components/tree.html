@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree 树形选择 · vue-handless-ui 文档</title>
+<meta name="description" content="树形选择：层级展开与收起，支持单选或多选，节点输出 aria-level / aria-expanded / aria-selected，方向键可展开折叠。">
+<meta name="theme-color" content="#42b883">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2342b883'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3Ev%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=e80651fe">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="vue-handless-ui"></span>
+      <span class="brand-name">vue-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="ver">v0.5.0</span>
+      <a class="btn small" href="https://github.com/handless-ui/vue-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Tree 树形选择</span></div>
+    <h1 class="banner-title">Tree<span>树形选择</span></h1>
+    <p class="banner-desc">树形选择：层级展开与收起，支持单选或多选，节点输出 aria-level / aria-expanded / aria-selected，方向键可展开折叠。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill cat">数据展示</span><span class="pill green">v0.3.0</span><span class="pill ">层级数据</span><span class="pill ">无样式</span><span class="pill ">键盘 + ARIA</span></div>
+  </div>
+</div>
+<div class="docs-shell">
+<aside class="sidebar">
+  <h5>开始</h5>
+  <div class="group">
+    <a href="../index.html" class=""><span class="dot"></span>概览</a>
+    <a href="../guide/installation.html" class=""><span class="dot"></span>安装与引入</a>
+    <a href="../guide/styling.html" class=""><span class="dot"></span>自定义样式</a>
+    
+  </div>
+  <h5>基础控件</h5>
+  <div class="group">
+    <a href="../components/switch.html" class=""><span class="dot"></span>Switch 开关</a>
+    <a href="../components/radio.html" class=""><span class="dot"></span>Radio 单选</a>
+    <a href="../components/check.html" class=""><span class="dot"></span>Check 多选</a>
+    <a href="../components/input.html" class=""><span class="dot"></span>Input 输入框</a>
+    <a href="../components/popup.html" class=""><span class="dot"></span>Popup 弹出层</a>
+  </div>
+  <h5>表单控件</h5>
+  <div class="group">
+    <a href="../components/select.html" class=""><span class="dot"></span>Select 下拉选择</a>
+    <a href="../components/multiselect.html" class=""><span class="dot"></span>MultiSelect 下拉多选</a>
+    <a href="../components/combobox.html" class=""><span class="dot"></span>Combobox 可输入下拉</a>
+    <a href="../components/slider.html" class=""><span class="dot"></span>Slider 滑块</a>
+    <a href="../components/otp.html" class=""><span class="dot"></span>Otp 验证码</a>
+    <a href="../components/numberinput.html" class=""><span class="dot"></span>NumberInput 数字输入</a>
+    <a href="../components/taginput.html" class=""><span class="dot"></span>TagInput 标签输入</a>
+    <a href="../components/rating.html" class=""><span class="dot"></span>Rating 评分</a>
+    <a href="../components/fileupload.html" class=""><span class="dot"></span>FileUpload 文件上传</a>
+    <a href="../components/mention.html" class=""><span class="dot"></span>Mention 提及输入</a>
+  </div>
+  <h5>浮层</h5>
+  <div class="group">
+    <a href="../components/dialog.html" class=""><span class="dot"></span>Dialog 对话框</a>
+    <a href="../components/alertdialog.html" class=""><span class="dot"></span>AlertDialog 确认弹窗</a>
+    <a href="../components/drawer.html" class=""><span class="dot"></span>Drawer 抽屉</a>
+    <a href="../components/popover.html" class=""><span class="dot"></span>Popover 气泡浮层</a>
+    <a href="../components/dropdownmenu.html" class=""><span class="dot"></span>DropdownMenu 下拉菜单</a>
+    <a href="../components/contextmenu.html" class=""><span class="dot"></span>ContextMenu 右键菜单</a>
+    <a href="../components/toast.html" class=""><span class="dot"></span>Toast 轻提示</a>
+  </div>
+  <h5>折叠与导航</h5>
+  <div class="group">
+    <a href="../components/collapsible.html" class=""><span class="dot"></span>Collapsible 折叠面板</a>
+    <a href="../components/accordion.html" class=""><span class="dot"></span>Accordion 手风琴</a>
+    <a href="../components/tabs.html" class=""><span class="dot"></span>Tabs 标签页</a>
+  </div>
+  <h5>数据展示</h5>
+  <div class="group">
+    <a href="../components/tree.html" class="active"><span class="dot"></span>Tree 树形选择</a>
+    <a href="../components/virtuallist.html" class=""><span class="dot"></span>VirtualList 虚拟列表</a>
+    <a href="../components/infinite-scroll.html" class=""><span class="dot"></span>InfiniteScroll 触底加载</a>
+    <a href="../components/cascader.html" class=""><span class="dot"></span>Cascader 级联选择</a>
+    <a href="../components/treeselect.html" class=""><span class="dot"></span>TreeSelect 树形下拉</a>
+  </div>
+  <div class="foot">无头组件，零默认样式。<br>所有外观由你的 CSS 决定。</div>
+</aside>
+
+<main class="doc-main" id="main">
+<section class="section-block" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="demo-frame">
+    <div class="demo-frame-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span>真实组件 · 可交互</span></div>
+    <div class="demo-stage"><div class="skin"><div data-demo="tree"></div></div></div>
+  </div>
+</section>
+
+<section class="section-block" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>受控：<code>v-model</code> 绑定选中 key 数组；展开状态可用 <code>v-model:expanded</code>。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">tree.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { UiTree } from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>const value = ref(["docs"]);
+<span class="ln">6</span>const items = [
+<span class="ln">7</span>    { key: "src", label: "src", children: [
+<span class="ln">8</span>        { key: "components", label: "components" },
+<span class="ln">9</span>        { key: "utils", label: "utils" }
+<span class="ln">10</span>    ] },
+<span class="ln">11</span>    { key: "docs", label: "docs" },
+<span class="ln">12</span>    { key: "readme", label: "README.md" }
+<span class="ln">13</span>];
+<span class="ln">14</span>&lt;/script&gt;
+<span class="ln">15</span>
+<span class="ln">16</span>&lt;template&gt;
+<span class="ln">17</span>    &lt;ui-tree v-model="value" :items="items" :default-expanded="['src']" aria-label="项目文件" /&gt;
+<span class="ln">18</span>&lt;/template&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="props">
+  <h2><span class="idx">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">items</td><td class="type">TreeNodeData[]</td><td class="req">[]</td><td>树数据。</td></tr>
+<tr><td class="name">v-model / modelValue</td><td class="type">string[]</td><td class="req">[]</td><td>选中的 key 列表。</td></tr>
+<tr><td class="name">update:modelValue / select</td><td class="type">(value: string[]) =&amp;gt; void</td><td class="req">—</td><td>选中变化时回传完整列表。</td></tr>
+<tr><td class="name">multiple</td><td class="type">boolean</td><td class="req">false</td><td>是否多选。</td></tr>
+<tr><td class="name">expanded</td><td class="type">string[]</td><td class="req">—</td><td>展开的 key 列表，传了即受控。</td></tr>
+<tr><td class="name">update:expanded</td><td class="type">(value: string[]) =&amp;gt; void</td><td class="req">—</td><td>展开状态变化时触发。</td></tr>
+<tr><td class="name">defaultExpanded</td><td class="type">string[]</td><td class="req">[]</td><td>非受控时的初始展开项。</td></tr>
+<tr><td class="name">changeOnSelect</td><td class="type">boolean</td><td class="req">false</td><td>点击有子节点的节点时是否也选中。</td></tr>
+<tr><td class="name">disabled</td><td class="type">boolean</td><td class="req">false</td><td>整棵树禁用。</td></tr>
+<tr><td class="name">ariaLabel</td><td class="type">string</td><td class="req">—</td><td>树的名称。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="section-block" id="dom">
+  <h2><span class="idx">04</span>渲染结构</h2>
+  <p>根节点 <code>ui-tree</code> 是 <code>role="tree"</code>；每个节点 <code>ui-tree-node</code> 是 <code>role="treeitem"</code> 并带 <code>aria-level</code>，子层是 <code>ui-tree-group</code>（<code>role="group"</code>）。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-tree class="ui-tree" role="tree" tabindex="0" aria-label="项目文件"&gt;
+<span class="ln">2</span>  &lt;ui-tree-item class="ui-tree-item" data-depth="0" role="none"&gt;
+<span class="ln">3</span>    &lt;ui-tree-node class="ui-tree-node open" role="treeitem" aria-level="1" aria-expanded="true"
+<span class="ln">4</span>      aria-selected="false" data-ui-roving="true" data-key="src" data-has-children="true"
+<span class="ln">5</span>      data-expanded="true" tabindex="-1"&gt;
+<span class="ln">6</span>      &lt;ui-tree-toggle class="ui-tree-toggle" aria-hidden="true"&gt;−&lt;/ui-tree-toggle&gt;
+<span class="ln">7</span>      &lt;ui-tree-label class="ui-tree-label"&gt;src&lt;/ui-tree-label&gt;
+<span class="ln">8</span>    &lt;/ui-tree-node&gt;
+<span class="ln">9</span>    &lt;ui-tree-group class="ui-tree-group" role="group" data-depth="1"&gt;
+<span class="ln">10</span>      &lt;ui-tree-item class="ui-tree-item" data-depth="1" role="none"&gt;…&lt;/ui-tree-item&gt;
+<span class="ln">11</span>    &lt;/ui-tree-group&gt;
+<span class="ln">12</span>  &lt;/ui-tree-item&gt;
+<span class="ln">13</span>&lt;/ui-tree&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="style" data-toc-label="自定义样式">
+  <h2><span class="idx">05</span>让它看起来像你的产品</h2>
+  <p>以下是文档预览所用样式，可以直接作为起点。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">tree.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-tree {
+<span class="ln">2</span>  padding: 6px; border: 1px solid @LINE; border-radius: 12px;
+<span class="ln">3</span>  background: @CARD; outline: none; max-height: 320px; overflow: auto;
+<span class="ln">4</span>}
+<span class="ln">5</span>.ui-tree:focus-visible { outline: 2px solid @A; outline-offset: 2px; }
+<span class="ln">6</span>.ui-tree-item { display: block; }
+<span class="ln">7</span>.ui-tree-node {
+<span class="ln">8</span>  display: flex; align-items: center; gap: 6px;
+<span class="ln">9</span>  padding: 6px 8px; border-radius: 8px; cursor: pointer;
+<span class="ln">10</span>  font-size: 13px; color: @INK2; outline: none;
+<span class="ln">11</span>}
+<span class="ln">12</span>.ui-tree-node:focus { background: @SUB; color: @INK; }
+<span class="ln">13</span>.ui-tree-node.selected { color: @A; font-weight: 600; }
+<span class="ln">14</span>.ui-tree-node.disabled { opacity: .5; cursor: not-allowed; }
+<span class="ln">15</span>.ui-tree-toggle {
+<span class="ln">16</span>  width: 16px; display: inline-grid; place-items: center;
+<span class="ln">17</span>  color: @INK3; font-size: 12px;
+<span class="ln">18</span>}
+<span class="ln">19</span>.ui-tree-toggle.empty { visibility: hidden; }
+<span class="ln">20</span>.ui-tree-group { padding-left: 16px; }</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="notes">
+  <h2><span class="idx">06</span>注意事项</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>只支持数据驱动</h4><p>树不接受子组件式的用法，节点都从 <code>items</code> 来；要自定义行样式，请在皮肤 CSS 里改 <code>.ui-tree-node</code>，而不是塞自定义标签。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>没有异步加载</h4><p>数据必须一次给全。需要懒加载请在业务层监听 <code>onExpandedChange</code>，把子节点补进 <code>items</code> 后重新渲染。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>没有半选</h4><p>多选只记录被点中的节点，不推导父级半选状态；需要「选父带子」请在 <code>onSelect</code> 里自己补全。</p></div></div>
+</section>
+
+<section class="section-block" id="a11y" data-toc-label="无障碍">
+  <h2><span class="idx">07</span>无障碍说明</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>已内置</h4><p>树 / 树节点 / 分组的 role 齐全，<code>aria-level</code>、<code>aria-expanded</code>、<code>aria-selected</code>、<code>aria-multiselectable</code> 自动输出；<kbd>↑</kbd><kbd>↓</kbd> 在可见节点间移动，<kbd>→</kbd> 展开、<kbd>←</kbd> 收起，<kbd>Enter</kbd> 选中、<kbd>Space</kbd> 展开或选中。</p></div></div>
+  <div class="tip warn"><span class="ic">!</span><div><h4>还需要你补</h4><p>节点文案要能独立表意（不要只写「详情」）；层级较深时建议在外层给出 <code>aria-describedby</code> 解释这棵树的用途。</p></div></div>
+</section>
+
+<div class="pager">
+  <a href="tabs.html"><span class="dir">← 上一篇</span><span class="name">Tabs 标签页</span></a>
+  <a class="next" href="virtuallist.html"><span class="dir">下一篇 →</span><span class="name">VirtualList 虚拟列表</span></a>
+</div>
+</main>
+<nav class="toc-rail"><h6>本页目录</h6><a href="#preview">交互预览</a><a href="#usage">基础用法</a><a href="#props">属性</a><a href="#dom">渲染结构</a><a href="#style">自定义样式</a><a href="#notes">注意事项</a><a href="#a11y">无障碍</a></nav>
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="vue-handless-ui"></span><span class="brand-name">vue-handless-ui</span></a>
+      <p>一个基于 Vue 3 的无头组件库。灵感来自 Headless UI 与 React Hooks，提供可完全自定义 UI 的交互积木。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/styling.html">自定义样式</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+      <a href="../components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/vue-handless-ui" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/vue-handless-ui" target="_blank" rel="noopener">npm</a>
+      <a href="https://github.com/handless-ui/vue-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · MIT License</span>
+    <span>v0.5.0 · 为 Vue 3 而写</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=e80651fe"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

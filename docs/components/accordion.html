@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion 手风琴 · vue-handless-ui 文档</title>
+<meta name="description" content="手风琴：多个可折叠项，支持单开或多开，触发器之间用方向键移动，面板自动关联 aria-labelledby。">
+<meta name="theme-color" content="#42b883">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2342b883'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3Ev%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/docs.css?v=e80651fe">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="vue-handless-ui"></span>
+      <span class="brand-name">vue-handless-ui <span>/ docs</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/switch.html" class="active">组件</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="ver">v0.5.0</span>
+      <a class="btn small" href="https://github.com/handless-ui/vue-handless-ui" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+<label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><a href="switch.html">组件</a><span class="sep">/</span><span>Accordion 手风琴</span></div>
+    <h1 class="banner-title">Accordion<span>手风琴</span></h1>
+    <p class="banner-desc">手风琴：多个可折叠项，支持单开或多开，触发器之间用方向键移动，面板自动关联 aria-labelledby。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill cat">折叠与导航</span><span class="pill green">v0.3.0</span><span class="pill ">多项折叠</span><span class="pill ">无样式</span><span class="pill ">键盘 + ARIA</span></div>
+  </div>
+</div>
+<div class="docs-shell">
+<aside class="sidebar">
+  <h5>开始</h5>
+  <div class="group">
+    <a href="../index.html" class=""><span class="dot"></span>概览</a>
+    <a href="../guide/installation.html" class=""><span class="dot"></span>安装与引入</a>
+    <a href="../guide/styling.html" class=""><span class="dot"></span>自定义样式</a>
+    
+  </div>
+  <h5>基础控件</h5>
+  <div class="group">
+    <a href="../components/switch.html" class=""><span class="dot"></span>Switch 开关</a>
+    <a href="../components/radio.html" class=""><span class="dot"></span>Radio 单选</a>
+    <a href="../components/check.html" class=""><span class="dot"></span>Check 多选</a>
+    <a href="../components/input.html" class=""><span class="dot"></span>Input 输入框</a>
+    <a href="../components/popup.html" class=""><span class="dot"></span>Popup 弹出层</a>
+  </div>
+  <h5>表单控件</h5>
+  <div class="group">
+    <a href="../components/select.html" class=""><span class="dot"></span>Select 下拉选择</a>
+    <a href="../components/multiselect.html" class=""><span class="dot"></span>MultiSelect 下拉多选</a>
+    <a href="../components/combobox.html" class=""><span class="dot"></span>Combobox 可输入下拉</a>
+    <a href="../components/slider.html" class=""><span class="dot"></span>Slider 滑块</a>
+    <a href="../components/otp.html" class=""><span class="dot"></span>Otp 验证码</a>
+    <a href="../components/numberinput.html" class=""><span class="dot"></span>NumberInput 数字输入</a>
+    <a href="../components/taginput.html" class=""><span class="dot"></span>TagInput 标签输入</a>
+    <a href="../components/rating.html" class=""><span class="dot"></span>Rating 评分</a>
+    <a href="../components/fileupload.html" class=""><span class="dot"></span>FileUpload 文件上传</a>
+    <a href="../components/mention.html" class=""><span class="dot"></span>Mention 提及输入</a>
+  </div>
+  <h5>浮层</h5>
+  <div class="group">
+    <a href="../components/dialog.html" class=""><span class="dot"></span>Dialog 对话框</a>
+    <a href="../components/alertdialog.html" class=""><span class="dot"></span>AlertDialog 确认弹窗</a>
+    <a href="../components/drawer.html" class=""><span class="dot"></span>Drawer 抽屉</a>
+    <a href="../components/popover.html" class=""><span class="dot"></span>Popover 气泡浮层</a>
+    <a href="../components/dropdownmenu.html" class=""><span class="dot"></span>DropdownMenu 下拉菜单</a>
+    <a href="../components/contextmenu.html" class=""><span class="dot"></span>ContextMenu 右键菜单</a>
+    <a href="../components/toast.html" class=""><span class="dot"></span>Toast 轻提示</a>
+  </div>
+  <h5>折叠与导航</h5>
+  <div class="group">
+    <a href="../components/collapsible.html" class=""><span class="dot"></span>Collapsible 折叠面板</a>
+    <a href="../components/accordion.html" class="active"><span class="dot"></span>Accordion 手风琴</a>
+    <a href="../components/tabs.html" class=""><span class="dot"></span>Tabs 标签页</a>
+  </div>
+  <h5>数据展示</h5>
+  <div class="group">
+    <a href="../components/tree.html" class=""><span class="dot"></span>Tree 树形选择</a>
+    <a href="../components/virtuallist.html" class=""><span class="dot"></span>VirtualList 虚拟列表</a>
+    <a href="../components/infinite-scroll.html" class=""><span class="dot"></span>InfiniteScroll 触底加载</a>
+    <a href="../components/cascader.html" class=""><span class="dot"></span>Cascader 级联选择</a>
+    <a href="../components/treeselect.html" class=""><span class="dot"></span>TreeSelect 树形下拉</a>
+  </div>
+  <div class="foot">无头组件，零默认样式。<br>所有外观由你的 CSS 决定。</div>
+</aside>
+
+<main class="doc-main" id="main">
+<section class="section-block" id="preview">
+  <h2><span class="idx">01</span>交互预览</h2>
+  <div class="demo-frame">
+    <div class="demo-frame-bar"><span class="live"></span><span>live preview</span><span class="spacer"></span><span>真实组件 · 可交互</span></div>
+    <div class="demo-stage"><div class="skin"><div data-demo="accordion"></div></div></div>
+  </div>
+</section>
+
+<section class="section-block" id="usage">
+  <h2><span class="idx">02</span>基础用法</h2>
+  <p>受控：<code>v-model</code> 绑定展开 key 数组；内容用作用域插槽按 <code>item</code> 渲染。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">accordion.vue</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;script setup lang="ts"&gt;
+<span class="ln">2</span>import { ref } from "vue";
+<span class="ln">3</span>import { UiAccordion } from "vue-handless-ui";
+<span class="ln">4</span>
+<span class="ln">5</span>const value = ref(["account"]);
+<span class="ln">6</span>const items = [
+<span class="ln">7</span>    { key: "account", title: "账号与安全" },
+<span class="ln">8</span>    { key: "notify", title: "通知设置" },
+<span class="ln">9</span>    { key: "billing", title: "账单与发票" }
+<span class="ln">10</span>];
+<span class="ln">11</span>&lt;/script&gt;
+<span class="ln">12</span>
+<span class="ln">13</span>&lt;template&gt;
+<span class="ln">14</span>    &lt;ui-accordion v-model="value" :items="items" multiple&gt;
+<span class="ln">15</span>        &lt;template #default="{ item, open }"&gt;
+<span class="ln">16</span>            &lt;p v-if="open" v-text="item.title"&gt;&lt;/p&gt;
+<span class="ln">17</span>        &lt;/template&gt;
+<span class="ln">18</span>    &lt;/ui-accordion&gt;
+<span class="ln">19</span>&lt;/template&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="props">
+  <h2><span class="idx">03</span>属性</h2>
+<div class="table-wrap"><table class="api">
+<thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="name">items</td><td class="type">AccordionItemData[]</td><td class="req">[]</td><td>每项：<code>key</code> / <code>title</code> / <code>disabled</code>。</td></tr>
+<tr><td class="name">v-model / modelValue</td><td class="type">string[]</td><td class="req">[]</td><td>展开的 key 列表。</td></tr>
+<tr><td class="name">update:modelValue</td><td class="type">(value: string[]) =&amp;gt; void</td><td class="req">—</td><td>展开项变化时回传完整数组。</td></tr>
+<tr><td class="name">multiple</td><td class="type">boolean</td><td class="req">false</td><td>是否允许多项同时展开。</td></tr>
+<tr><td class="name">slots</td><td class="type">default({ item, open })</td><td class="req">—</td><td>面板内容。</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="section-block" id="dom">
+  <h2><span class="idx">04</span>渲染结构</h2>
+  <p>每一项是 <code>ui-accordion-item</code>，触发器 <code>ui-accordion-trigger</code> 参与 roving（<code>data-ui-roving</code>），面板 <code>ui-accordion-panel</code> 带 <code>role="region"</code>。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">rendered.html</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>&lt;ui-accordion class="ui-accordion" role="presentation"&gt;
+<span class="ln">2</span>  &lt;ui-accordion-item class="ui-accordion-item open" data-state="open" data-key="account"&gt;
+<span class="ln">3</span>    &lt;ui-accordion-trigger class="ui-accordion-trigger" id="…-trigger" role="button" tabindex="0"
+<span class="ln">4</span>      data-ui-roving="true" aria-expanded="true" aria-controls="…-panel"&gt;账号与安全&lt;/ui-accordion-trigger&gt;
+<span class="ln">5</span>    &lt;ui-accordion-panel class="ui-accordion-panel" id="…-panel" role="region"
+<span class="ln">6</span>      aria-labelledby="…-trigger"&gt;…&lt;/ui-accordion-panel&gt;
+<span class="ln">7</span>  &lt;/ui-accordion-item&gt;
+<span class="ln">8</span>  &lt;ui-accordion-item class="ui-accordion-item closed" data-state="closed" data-key="notify"&gt;…&lt;/ui-accordion-item&gt;
+<span class="ln">9</span>&lt;/ui-accordion&gt;</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="style" data-toc-label="自定义样式">
+  <h2><span class="idx">05</span>让它看起来像你的产品</h2>
+  <p>以下是文档预览所用样式，可以直接作为起点。</p>
+  <div class="code">
+  <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">accordion.css</span><button class="copy-btn" data-copy="self" type="button">复制</button></div>
+  <pre><code><span class="ln">1</span>.ui-accordion { border: 1px solid @LINE; border-radius: 12px; overflow: hidden; }
+<span class="ln">2</span>.ui-accordion-item + .ui-accordion-item { border-top: 1px solid @LINE; }
+<span class="ln">3</span>.ui-accordion-trigger {
+<span class="ln">4</span>  width: 100%; display: flex; align-items: center; justify-content: space-between;
+<span class="ln">5</span>  padding: 12px 14px; background: @CARD; color: @INK; font: inherit;
+<span class="ln">6</span>  cursor: pointer; outline: none; border: 0;
+<span class="ln">7</span>}
+<span class="ln">8</span>.ui-accordion-trigger[aria-expanded="true"] { color: @A; background: @SUB; }
+<span class="ln">9</span>.ui-accordion-trigger.disabled, .ui-accordion-item.disabled .ui-accordion-trigger { opacity: .55; cursor: not-allowed; }
+<span class="ln">10</span>.ui-accordion-panel {
+<span class="ln">11</span>  padding: 0 14px 14px; background: @SUB;
+<span class="ln">12</span>  font-size: 13px; color: @INK2; line-height: 1.7;
+<span class="ln">13</span>}</code></pre>
+</div>
+</section>
+
+<section class="section-block" id="notes">
+  <h2><span class="idx">06</span>注意事项</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>一次只开一个是默认</h4><p><code>multiple=false</code> 时打开新项会自动收起旧的，<code>onChange</code> 始终回传完整数组，别只处理增量。</p></div></div>
+  <div class="tip"><span class="ic">i</span><div><h4>内容是函数 / 插槽</h4><p>面板内容不是 children 节点，而是按 <code>(item, open)</code> 渲染的函数 / 作用域插槽；关闭项不会渲染内容。</p></div></div>
+</section>
+
+<section class="section-block" id="a11y" data-toc-label="无障碍">
+  <h2><span class="idx">07</span>无障碍说明</h2>
+  <div class="tip"><span class="ic">i</span><div><h4>已内置</h4><p>每个触发器 <code>role="button"</code> + <code>aria-expanded</code> + <code>aria-controls</code>；触发器是 roving 组，<kbd>↑</kbd><kbd>↓</kbd> 移动、<kbd>Home</kbd><kbd>End</kbd> 跳首尾；面板 <code>role="region"</code> + <code>aria-labelledby</code>。</p></div></div>
+  <div class="tip warn"><span class="ic">!</span><div><h4>还需要你补</h4><p>标题请保持简短且唯一；面板里的内容较多时，建议在面板开头给一个可读的小标题，避免读屏一进来就听正文。</p></div></div>
+</section>
+
+<div class="pager">
+  <a href="collapsible.html"><span class="dir">← 上一篇</span><span class="name">Collapsible 折叠面板</span></a>
+  <a class="next" href="tabs.html"><span class="dir">下一篇 →</span><span class="name">Tabs 标签页</span></a>
+</div>
+</main>
+<nav class="toc-rail"><h6>本页目录</h6><a href="#preview">交互预览</a><a href="#usage">基础用法</a><a href="#props">属性</a><a href="#dom">渲染结构</a><a href="#style">自定义样式</a><a href="#notes">注意事项</a><a href="#a11y">无障碍</a></nav>
+</div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html"><span class="brand-mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="vue-handless-ui"></span><span class="brand-name">vue-handless-ui</span></a>
+      <p>一个基于 Vue 3 的无头组件库。灵感来自 Headless UI 与 React Hooks，提供可完全自定义 UI 的交互积木。</p>
+    </div>
+    <div class="footer-col">
+      <h6>文档</h6>
+      <a href="../guide/installation.html">安装与引入</a>
+      <a href="../guide/styling.html">自定义样式</a>
+    </div>
+    <div class="footer-col">
+      <h6>组件</h6>
+      <a href="../components/switch.html">Switch 开关</a>
+      <a href="../components/radio.html">Radio 单选</a>
+      <a href="../components/check.html">Check 多选</a>
+      <a href="../components/input.html">Input 输入框</a>
+    </div>
+    <div class="footer-col">
+      <h6>资源</h6>
+      <a href="https://github.com/handless-ui/vue-handless-ui" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.npmjs.com/package/vue-handless-ui" target="_blank" rel="noopener">npm</a>
+      <a href="https://github.com/handless-ui/vue-handless-ui/issues" target="_blank" rel="noopener">问题反馈</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span data-year>2025</span> handless-ui · MIT License</span>
+    <span>v0.5.0 · 为 Vue 3 而写</span>
+  </div>
+</footer>
+
+<script src="../assets/js/docs.js?v=e80651fe"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>
