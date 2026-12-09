@@ -18,6 +18,7 @@ import type { MentionProps } from "./Mention";
 import type { DialogProps, AlertDialogProps, DrawerProps } from "./Dialog";
 import type { PopoverProps } from "./Popover";
 import type { DropdownMenuProps, ContextMenuProps } from "./Menu";
+import type { ToastProps } from "./Toast";
 
 export const UiRadioGroup: DefineComponent<RadioGroupProps>;
 export const UiRadio: DefineComponent<RadioProps>;
@@ -42,6 +43,7 @@ export const UiDrawer: DefineComponent<DrawerProps>;
 export const UiPopover: DefineComponent<PopoverProps>;
 export const UiDropdownMenu: DefineComponent<DropdownMenuProps>;
 export const UiContextMenu: DefineComponent<ContextMenuProps>;
+export const UiToast: DefineComponent<ToastProps>;
 
 export type { RadioGroupProps, RadioProps } from "./Radio";
 export type { CheckGroupProps, CheckProps } from "./Check";
@@ -61,6 +63,7 @@ export type { MentionProps, MentionOption } from "./Mention";
 export type { DialogProps, AlertDialogProps, DrawerProps } from "./Dialog";
 export type { PopoverProps } from "./Popover";
 export type { DropdownMenuProps, ContextMenuProps, MenuItem } from "./Menu";
+export type { ToastProps } from "./Toast";
 
 // 脚本标签 / UMD 全局：window.VueHandlessUI
 
