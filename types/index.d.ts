@@ -41,6 +41,7 @@ export const UiAlertDialog: DefineComponent<AlertDialogProps>;
 export const UiDrawer: DefineComponent<DrawerProps>;
 export const UiPopover: DefineComponent<PopoverProps>;
 export const UiDropdownMenu: DefineComponent<DropdownMenuProps>;
+export const UiContextMenu: DefineComponent<ContextMenuProps>;
 
 export type { RadioGroupProps, RadioProps } from "./Radio";
 export type { CheckGroupProps, CheckProps } from "./Check";
